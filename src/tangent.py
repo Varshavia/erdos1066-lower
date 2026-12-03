@@ -129,8 +129,54 @@ def split(box):
     return {**box, j: (lo, mid)}, {**box, j: (mid, hi)}
 
 
+def penny_exprs(penny, xs):
+    """|P|^2 for penny constraints whose variables are among xs (others ignored: sound)."""
+    out = []
+    for P in penny:
+        FP, xp = build_F(P)
+        if xp and set(xp) <= set(xs):
+            out.append(FP + 1)
+    return out
+
+
+def penny_infeasible(box, pens, xs):
+    """Rigorous: some placed pair is surely closer than 1 on the whole box."""
+    return any(lower_upper(e, box, xs)[1] < 1 for e in pens)
+
+
 @lru_cache(maxsize=None)
-def prove(D, sig, ccons, eps=Fraction(1, 16), max_boxes=20000):
+def bounded_below(D, sig, ccons, penny=(), c=Fraction(1, 2), max_boxes=20000):
+    """Prove |D|^2 >= c on the admissible set (interval arithmetic). Returns the proved bound or None."""
+    nall = len(sig)
+    F, xs = build_F(D)
+    N2 = F + 1
+    if not xs:
+        v = sp.nsimplify(N2)
+        return float(v) if v >= c else None
+    pens = penny_exprs(penny, xs)
+    assert c.denominator & (c.denominator - 1) == 0  # dyadic, so float(c) is exact
+    cf = float(c)
+    stack = [{j: (Fraction(0), Fraction(1)) for j in xs}]
+    nb, low = 0, None
+    while stack:
+        box = stack.pop()
+        if box_infeasible(box, xs, ccons, nall) or (pens and penny_infeasible(box, pens, xs)):
+            continue
+        nb += 1
+        if nb > max_boxes:
+            return None
+        lo, hi = lower_upper(N2, box, xs)
+        if lo >= cf:
+            low = float(lo) if low is None else min(low, float(lo))
+            continue
+        if hi < cf or max(box[j][1] - box[j][0] for j in box) < Fraction(1, 4096):
+            return None
+        stack.extend(split(box))
+    return low if low is not None else float(c)
+
+
+@lru_cache(maxsize=None)
+def prove(D, sig, ccons, penny=(), eps=Fraction(1, 16), max_boxes=20000):
     """Return ('sep' | 'overlap', proof) if the sign of F is proved on the admissible set, else None."""
     STATS["calls"] += 1
     nall = len(sig)
@@ -140,6 +186,7 @@ def prove(D, sig, ccons, eps=Fraction(1, 16), max_boxes=20000):
     if sp.simplify(F.subs({x: 0 for x in xs.values()})) != 0:
         return None  # not tangent at the corner
     grads = {j: sp.diff(F, x) for j, x in xs.items()}
+    pens = penny_exprs(penny, xs)
     # sign at the corner from the gradient
     g0 = {j: float(sp.N(g.subs({x: 0 for x in xs.values()}))) for j, g in grads.items()}
     sign = 1 if all(v > 0 for v in g0.values()) else -1 if all(v < 0 for v in g0.values()) else 0
@@ -175,6 +222,8 @@ def prove(D, sig, ccons, eps=Fraction(1, 16), max_boxes=20000):
             continue  # inside N, covered by (1)
         if box_infeasible(box, xs, ccons, nall):
             continue
+        if pens and penny_infeasible(box, pens, xs):
+            continue  # two placed vertices would be closer than 1
         nboxes += 1
         if nboxes > max_boxes:
             return None

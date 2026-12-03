@@ -120,6 +120,8 @@ class Turns:
                     a[self.cls[j]] += coef[j - 1]
             cc.append((tuple(a[1:]), float(rhs)))
         self.ccons = tuple(cc)
+        # penny constraints: differences D (keys) of placed vertex pairs that must have |D| >= 1
+        self.penny = ()
 
     def edge(self, j):
         """Class of edge e_j."""
@@ -162,9 +164,10 @@ def classify(D, T: Turns):
             return ("overlap", None) if strict else ("unk", None)
         return "overlap", None  # base == 180: angle in (120, 180]
     Dk = tuple(sorted(D.items()))
-    res = bnb(Dk, T.signature(), T.ccons)
+    pen = tuple(penny_used(Dk, T.penny))
+    res = bnb(Dk, T.signature(), T.ccons, pen)
     if res[0] == "unk" and TANGENT is not None:
-        t = TANGENT(Dk, T.signature(), T.ccons)
+        t = TANGENT(Dk, T.signature(), T.ccons, pen)
         if t is not None:
             return t[0], "tangent"
     return res
@@ -197,15 +200,29 @@ def infeasible(box, ccons):
     return False
 
 
+def penny_used(D, penny):
+    """Penny constraints whose turn variables all lie among those of D (others are ignored: sound)."""
+    cmin, cmax = min(c for c, _ in D), max(c for c, _ in D)
+    out = []
+    for P in penny:
+        pmin, pmax = min(c for c, _ in P), max(c for c, _ in P)
+        if pmin < pmax and cmin <= pmin and pmax <= cmax:
+            out.append(P)
+    return out
+
+
 @lru_cache(maxsize=None)
-def bnb(D, sig, ccons=(), budget=4000):
+def bnb(D, sig, ccons=(), penny=(), budget=4000):
     """Interval branch-and-bound on |D|^2 over the turns between the classes of D.
 
-    Boxes in which no admissible turn vector satisfies the case's constraints ccons are pruned."""
+    Boxes in which no admissible turn vector satisfies the case's constraints ccons are pruned,
+    and so are boxes in which a penny constraint (|P| >= 1 for a pair of placed vertices) surely fails."""
+    pen = [dict(P) for P in penny_used(D, penny)]
     D = dict(D)
     cmin, cmax = min(D), max(D)
     var = list(range(cmin + 1, cmax + 1))  # turn variables, in units of pi/3
     zc = {c: complex(r + s / 2, s * math.sqrt(3) / 2) for c, (r, s) in D.items()}
+    pz = [({c: complex(r + s / 2, s * math.sqrt(3) / 2) for c, (r, s) in P.items()}, min(P)) for P in pen]
 
     def arc_box(z, lo, hi):
         # {z * exp(-i*pi/3*psi) : psi in [lo, hi]} -> bounding box (xmin, xmax, ymin, ymax)
@@ -222,11 +239,11 @@ def bnb(D, sig, ccons=(), budget=4000):
             k += 1
         return min(xs), max(xs), min(ys), max(ys)
 
-    def bounds(box):
+    def bounds(box, zc=zc, base=cmin):
         x0 = x1 = y0 = y1 = 0.0
         for c, z in zc.items():
-            lo = sum(box[v][0] for v in var if v <= c)
-            hi = sum(box[v][1] for v in var if v <= c)
+            lo = sum(box[v][0] for v in range(base + 1, c + 1))
+            hi = sum(box[v][1] for v in range(base + 1, c + 1))
             a, b, cc, d = arc_box(z, lo, hi)
             x0, x1, y0, y1 = x0 + a, x1 + b, y0 + cc, y1 + d
         mx = 0.0 if x0 <= 0 <= x1 else min(abs(x0), abs(x1))
@@ -243,6 +260,8 @@ def bnb(D, sig, ccons=(), budget=4000):
             continue  # total turn >= pi/3: outside the domain
         if ccons and infeasible(box, ccons):
             continue  # violates a linear constraint of the case, e.g. (3.6)
+        if any(bounds(box, z, b)[1] < 1 - EPS for z, b in pz):
+            continue  # two placed vertices would be closer than 1
         lo2, hi2 = bounds(box)
         if lo2 > 1 + EPS:
             all_overlap = False

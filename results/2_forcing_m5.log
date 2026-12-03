@@ -1,0 +1,7 @@
+nobreak {'closed (forced)': 4, 'closed (no forcing)': 60} 7s
+h1 {'closed (forced)': 4, 'closed (no forcing)': 28} 12s
+h2 {'open': 6, 'closed (no forcing)': 26} 18s
+h3 {'open': 4, 'closed (forced)': 2, 'closed (no forcing)': 26} 221s
+h4 {'closed (no forcing)': 32} 222s
+{"nobreak": {"closed (forced)": 4, "closed (no forcing)": 60}, "h1": {"closed (forced)": 4, "closed (no forcing)": 28}, "h2": {"open": 6, "closed (no forcing)": 26}, "h3": {"open": 4, "closed (forced)": 2, "closed (no forcing)": 26}, "h4": {"closed (no forcing)": 32}}
+10 open; pictures in results/2_forcing_m5_open.txt

@@ -39,7 +39,8 @@ from pysat.card import CardEnc, EncType
 from pysat.examples.rc2 import RC2
 from pysat.formula import WCNF
 
-from geom import UNITS, Turns, classify, key, p_add, p_sub
+import tangent
+from geom import UNITS, Turns, classify, key, p_add, p_sub, penny_used
 
 ROOT = Path(__file__).resolve().parent.parent
 TYPES = ["nobreak", "h1", "h2", "h3"]
@@ -47,7 +48,7 @@ PM1 = "p-1"
 
 
 class Model:
-    def __init__(self, case, geometry, use_cons=True):
+    def __init__(self, case, geometry, use_cons=True, relaxed=True):
         self.case = case
         self.m = case["m"]
         self.geometry = geometry
@@ -76,6 +77,9 @@ class Model:
         self.skipped = []
         self.skipkeys = set()
         self.tangent_pairs = []
+        self.maybe = []
+        self.relaxed = relaxed
+        self.overlap = None
         self._dir = {}
 
     # ------------------------------------------------------------ relations
@@ -85,8 +89,23 @@ class Model:
             v, flag = classify(D, self.T)
             self.rel[a, b] = self.rel[b, a] = v
             if flag == "tangent":
-                self.tangent_pairs.append({"pair": [a, b], "verdict": v, "D": [[c, *z] for c, z in sorted(D.items())]})
+                self.note_tangent(a, b, v, D)
         return self.rel[a, b]
+
+    def note_tangent(self, a, b, v, D):
+        Dk = tuple(sorted(D.items()))
+        pr = tangent.prove(Dk, self.T.signature(), self.T.ccons, tuple(penny_used(Dk, self.T.penny)))
+        self.tangent_pairs.append({"pair": [a, b], "verdict": v, "D": [[c, *z] for c, z in Dk],
+                                   "proof": pr[1] if pr else None})
+
+    def refresh(self):
+        """The admissible domain shrank (new penny constraint): recompute undecided relations."""
+        for (a, b), v in list(self.rel.items()):
+            if v == "unk" and a < b:
+                del self.rel[a, b], self.rel[b, a]
+                if self.r(a, b) == "overlap":
+                    self.overlap = f"penny constraints force |{a} - {b}| < 1"
+        self.skipkeys = set()
 
     def direction(self, v, y):
         if (v, y) not in self._dir:
@@ -168,6 +187,8 @@ class Model:
 
     # ------------------------------------------------------------ consistency
     def contradiction(self):
+        if self.overlap:
+            return self.overlap
         for v in self.pos:
             kn = self.known(v)
             if v in self.lst and any(y not in self.lst[v] for y in kn):
@@ -190,7 +211,7 @@ class Model:
             return o in ("p0", "q0") or o not in self.original
         return self.r(a, b) != "sep"
 
-    def solve(self, gain, wy, card=None, need=None, block=()):
+    def solve(self, gain, wy, card=None, need=None, block=(), exact=False):
         C = self.candidates()
         sl = {v: self.slots(v) for v in C}
         U = sorted({u for v in C for u in sl[v][0]})
@@ -220,7 +241,8 @@ class Model:
         for S in block:
             w.append([-x[v] for v in S] + [x[v] for v in C if v not in S])
         if card is not None:
-            enc = CardEnc.atmost([x[v] for v in C], bound=card, top_id=top, encoding=EncType.seqcounter)
+            enc = (CardEnc.equals if exact else CardEnc.atmost)([x[v] for v in C], bound=card, top_id=top,
+                                                                encoding=EncType.seqcounter)
             w.extend(enc.clauses)
         with RC2(w) as rc2:
             model = rc2.compute()
@@ -264,19 +286,35 @@ class Model:
             if v == "same":
                 return None
             verdict[y], flags[y] = v, fl
-        if "unk" in verdict.values():
+        unk = [y for y, v in verdict.items() if v == "unk"]
+        bounds = {}
+        if unk and self.relaxed:
+            # relaxed guard: X may be added if each undecided partner is provably bounded away
+            # from X (|D|^2 >= 1/2 by interval arithmetic), so the two cannot coincide; the pair
+            # is then 'maybe adjacent' and gives a penny constraint |D| >= 1.
+            for y in unk:
+                Dk = tuple(sorted(p_sub(X, self.pos[y]).items()))
+                b = tangent.bounded_below(Dk, self.T.signature(), self.T.ccons,
+                                          tuple(penny_used(Dk, self.T.penny)))
+                if b is None:
+                    break
+                bounds[y] = b
+        if unk and len(bounds) < len(unk):
             self.skipkeys.add(key(X))
             self.skipped.append({"at": at, "pos": [[c, *z] for c, z in sorted(X.items())],
-                                 "unk_with": [y for y, v in verdict.items() if v == "unk"]})
+                                 "unk_with": unk})
             return None
         self.nforced += 1
         n = f"f{self.nforced}"
         self.pos[n] = X
         for y, v in verdict.items():
             self.rel[n, y] = self.rel[y, n] = v
+        if bounds:
+            self.T.penny = self.T.penny + tuple(tuple(sorted(p_sub(X, self.pos[y]).items())) for y in bounds)
+            self.maybe.extend({"pair": [n, y], "min_dist2": round(b, 4)} for y, b in bounds.items())
+            self.refresh()
             if flags[y] == "tangent":
-                D = p_sub(self.pos[y], X)
-                self.tangent_pairs.append({"pair": [n, y], "verdict": v, "D": [[c, *z] for c, z in sorted(D.items())]})
+                self.note_tangent(n, y, v, p_sub(self.pos[y], X))
         ident = []
         for y in list(self.pos):
             if y == n:
@@ -345,8 +383,24 @@ def check_case(case, limit_tight=20):
     return out
 
 
-def force_case(case, max_steps=20, ret_model=False, use_cons=True):
-    M = Model(case, geometry=True, use_cons=use_cons)
+def required(m, s):
+    """Least |N(S)| of a non-deletable independent s-set: m|N| > (3m-1)s."""
+    return (3 * m - 1) * s // m + 1
+
+
+def tight_large(M, need, general):
+    """Larger-set lever: an independent set of size s in m+1..general with UB(N(S)) = required(m, s)."""
+    for s in range(M.m + 1, general + 1):
+        val, T, sl = M.solve(lambda f: -f, 1, card=s, need=need, exact=True)
+        if val is None:
+            continue
+        if -val == required(M.m, s):
+            return T, sl, s
+    return None, None, None
+
+
+def force_case(case, max_steps=30, ret_model=False, use_cons=True, general=0, relaxed=True):
+    M = Model(case, geometry=True, use_cons=use_cons, relaxed=relaxed)
     out = {"id": case["id"], "turns": case["turns"], "h": case["h"], "steps": []}
     for step in range(max_steps + 1):
         c = M.contradiction()
@@ -369,16 +423,25 @@ def force_case(case, max_steps=20, ret_model=False, use_cons=True):
             out["steps"].append({"kind": "degree", "vertices": sat, "forced": M.log})
         else:
             val, T, sl = M.tight(need=need)
+            kind = "tight"
+            if (val is None or val < 0) and general:
+                T, sl, size = tight_large(M, need, general)
+                val, kind = (0, f"tight-large (s={size})") if T else (val, kind)
             if val is None or val < 0:
-                out.update(status="open", reason=f"no forcible tight set (best value {val})")
+                dv, _, _ = M.solve(lambda f: (3 * M.m - 1) - M.m * f, M.m)
+                out.update(status="open", reason=f"no forcible tight set (best expansion value {val}, "
+                                                  f"best deletion value {dv})")
                 break
             u, _ = M.ub(T, sl)
+            nskip = len(M.skipped)
             c = M.saturate([v for v in T if need(v, sl[v])])
-            out["steps"].append({"kind": "tight", "T": T, "ub": u, "forced": M.log})
+            out["steps"].append({"kind": kind, "T": T, "ub": u, "forced": M.log})
         if c:
             out.update(status="closed", certificate={"kind": "contradiction", "reason": c})
             break
         if not out["steps"][-1]["forced"]:
+            if out["steps"][-1]["kind"] != "degree" and len(M.skipped) > nskip:
+                continue  # every point of this set was skipped; skipkeys steer the search elsewhere
             out.update(status="open", reason="forcing added nothing")
             break
     out["n_vertices"] = len(M.pos)
@@ -388,6 +451,8 @@ def force_case(case, max_steps=20, ret_model=False, use_cons=True):
     out["skipped_forced_points"] = M.skipped
     out["tangent_pairs"] = M.tangent_pairs
     out["constraints_used"] = [list(c) for c in M.T.ccons]
+    out["maybe_adjacent"] = M.maybe
+    out["penny_constraints"] = len(M.T.penny)
     if ret_model:
         return out, M
     return out

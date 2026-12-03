@@ -1,0 +1,88 @@
+Open cases, by type, fewest positive turns first. Picture: all turns set to 0;
+digits = p_j, q = second layer, t = t_i, o = forced point, * = two points drawn
+at one lattice point.
+
+m5-h2-zzpzzz  (type h2, turns theta_1..: zzpzzz)
+  stall: no forcible tight set (best expansion value -1, best deletion value -1)
+  forcing steps: 2, vertices: 22, maybe-adjacent pairs: 0
+    . . . . o o .
+   . o t . t t o .
+    q q q q q q q
+   0 1 2 3 4 5 6 7
+
+m5-h2-pzpzzz  (type h2, turns theta_1..: pzpzzz)
+  stall: no forcible tight set (best expansion value -1, best deletion value -1)
+  forcing steps: 2, vertices: 21, maybe-adjacent pairs: 0
+    . . . . o o .
+   . . t . t t o .
+    q q q q q q q
+   0 1 2 3 4 5 6 7
+
+m5-h2-zzpzpz  (type h2, turns theta_1..: zzpzpz)
+  stall: no forcible tight set (best expansion value -1, best deletion value -1)
+  forcing steps: 1, vertices: 19, maybe-adjacent pairs: 0
+   . o t . t t . .
+    q q q q q q q
+   0 1 2 3 4 5 6 7
+
+m5-h2-zzpzzp  (type h2, turns theta_1..: zzpzzp)
+  stall: no forcible tight set (best expansion value -1, best deletion value -1)
+  forcing steps: 4, vertices: 26, maybe-adjacent pairs: 0
+   . . . . o o . .
+    . . . o o o .
+   . o t o t t o .
+    q q q q q q q
+   0 1 2 3 4 5 6 7
+
+m5-h2-pzpzpz  (type h2, turns theta_1..: pzpzpz)
+  stall: no forcible tight set (best expansion value -1, best deletion value -1)
+  forcing steps: 0, vertices: 18, maybe-adjacent pairs: 0
+   . . t . t t . .
+    q q q q q q q
+   0 1 2 3 4 5 6 7
+
+m5-h2-pzpzzp  (type h2, turns theta_1..: pzpzzp)
+  stall: no forcible tight set (best expansion value -1, best deletion value -1)
+  forcing steps: 3, vertices: 25, maybe-adjacent pairs: 0
+   . . . . o o . .
+    . . . o o o .
+   . . t o t t o .
+    q q q q q q q
+   0 1 2 3 4 5 6 7
+
+m5-h3-zzzpzz  (type h3, turns theta_1..: zzzpzz)
+  stall: no forcible tight set (best expansion value -1, best deletion value -1)
+  forcing steps: 4, vertices: 30, maybe-adjacent pairs: 0
+   . o o o o . . .
+    o o o o o . .
+   . o t t o t o .
+    q q q q q q q
+   0 1 2 3 4 5 6 7
+
+m5-h3-pzzpzz  (type h3, turns theta_1..: pzzpzz)
+  stall: no forcible tight set (best expansion value -1, best deletion value -1)
+  forcing steps: 5, vertices: 30, maybe-adjacent pairs: 0
+   . o o o o . . .
+    o o o o o . .
+   . o t t o t o .
+    q q q q q q q
+   0 1 2 3 4 5 6 7
+
+m5-h3-zzzpzp  (type h3, turns theta_1..: zzzpzp)
+  stall: no forcible tight set (best expansion value -1, best deletion value -1)
+  forcing steps: 5, vertices: 29, maybe-adjacent pairs: 0
+   . o o o o . . .
+    o o o o o . .
+   . o t t o t . .
+    q q q q q q q
+   0 1 2 3 4 5 6 7
+
+m5-h3-pzzpzp  (type h3, turns theta_1..: pzzpzp)
+  stall: no forcible tight set (best expansion value -1, best deletion value -1)
+  forcing steps: 4, vertices: 29, maybe-adjacent pairs: 0
+   . o o o o . . .
+    o o o o o . .
+   . o t t o t . .
+    q q q q q q q
+   0 1 2 3 4 5 6 7
+

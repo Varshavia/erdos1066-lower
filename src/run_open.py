@@ -22,10 +22,6 @@ with open(ROOT / "results" / out, "w") as f:
         t, c = cases[i]
         r = force_case(c)
         r["type"] = t
-        for tp in r.get("tangent_pairs", []):  # attach the proof (cached)
-            Dk = tuple(sorted((c, (a, b)) for c, a, b in tp["D"]))
-            T = geom.Turns(["-"] + list(c["turns"]), [(k["coef"], k["rhs"]) for k in c["constraints"] if k["op"] == ">="])
-            tp["proof"] = tangent.prove(Dk, T.signature(), T.ccons)[1]
         f.write(json.dumps(r, separators=(",", ":")) + "\n")
         cert = r.get("certificate", {})
         print(i, r["status"], "steps", r["n_steps"], "S", cert.get("size"), "ub", cert.get("ub"),

@@ -59,14 +59,16 @@ def build_case(L, states, h, m=6):
     def r_name(i):
         return f"t{i - 1}" if (i - 1) in tidx else f"r{i}"
 
-    unknown = ["p-1", "r1", f"s{L - 2}", "U9a", "U9b"]
+    # for m = 6 the names U9a/U9b are kept (L = 9); in general U{L}a/U{L}b
+    ua, ub = f"U{L}a", f"U{L}b"
+    unknown = ["p-1", "r1", f"s{L - 2}", ua, ub]
     if h is not None:
         unknown += [f"s{h}", f"r{h + 1}"]
 
     facts = [
         {"lemma": "2.8, 4.2", "v": "p0", "deg": 3, "nbrs": ["p-1", "p1", "q0"]},
-        {"lemma": "4.2", "v": f"p{L}", "deg": 4, "nbrs": [f"p{L - 1}", f"q{L - 1}", "U9a", "U9b"],
-         "note": "U9a, U9b undetermined (may coincide with named vertices)"},
+        {"lemma": "4.2", "v": f"p{L}", "deg": 4, "nbrs": [f"p{L - 1}", f"q{L - 1}", ua, ub],
+         "note": f"{ua}, {ub} undetermined (may coincide with named vertices)"},
         {"lemma": "2.8", "v": "p-1", "deg_le": 4, "nbrs_include": ["p0"], "maybe": ["q0"], "extra_le": 2,
          "note": "deg p-1 = 3, or deg p-1 = 4 and p-1 q0 is an edge"},
         {"lemma": "3.1", "v": "p-1", "sep_from": "p_j, q_j, t_j (j >= 1)",
@@ -187,7 +189,11 @@ def main(L=9, m=6, nsamples=30, seed=1):
     out.mkdir(parents=True, exist_ok=True)
     index = {"m": m, "L": L, "types": {}, "schema": SCHEMA}
     problems = []
-    for h in (None, 1, 2, 3):
+    # m = 6: h in {1,2,3} by the paper's Lemmas 3.6 and 3.9. Otherwise every break position of
+    # the relations s_i = r_{i+1}, 1 <= i <= L-3, is kept (Lemma 3.6 is specific to m = 6).
+    hs = (1, 2, 3) if m == 6 else tuple(range(1, L - 2))
+    index["breaks"] = list(hs)
+    for h in (None,) + hs:
         tname = "nobreak" if h is None else f"h{h}"
         cases = []
         for bits in itertools.product("zp", repeat=L - 1):

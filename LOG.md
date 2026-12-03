@@ -166,3 +166,67 @@ Open questions:
   bounded away from 0 (|D|² ≥ 1/2 by interval bound) cannot coincide with them. It can be added
   with those pairs treated as maybe-adjacent (conflict in S, not a sure neighbour), which the
   counting already handles conservatively.
+
+## 2026-12-03: sub-step 1d (finish m = 6) and Milestone 2 first pass (m = 5)
+
+### 1d
+- Relaxed guard (`case_check.add_point`): a forced point with undecided partners is added if
+  each partner is provably bounded away, i.e. |D|² ≥ 1/2 on the admissible set. This is proved by
+  `tangent.bounded_below` with mpmath intervals and exact rational box admissibility. The pair is then
+  "maybe adjacent": it may not be used together in S, and it is not a sure neighbour (it sits in the free slots).
+- Penny constraints: every maybe-adjacent pair gives |D| ≥ 1 (two placed vertices). They are kept in
+  `Turns.penny` and prune boxes in `geom.bnb` (float) and in `tangent.prove`/`bounded_below`
+  (interval upper bound < 1). Only constraints whose turn variables are among those of the pair being
+  decided are used; ignoring the rest is sound. When a constraint is added, all undecided relations are
+  recomputed. A relation that becomes `overlap` would close the case.
+- Forcing no longer stops when every point of a chosen tight set was skipped: skipped positions are
+  excluded and the search continues.
+- Rerun (`results/1d_forcing.{jsonl,log}`):
+  - h3 pzzpzzzz closed, 8 steps, |S| = 11, 6·31 ≤ 17·11;
+  - h3 pzzpzzzp closed, 11 steps, |S| = 10, 6·28 ≤ 17·10.
+  Each needed one maybe-adjacent pair (b = r4 vs s3, |D|² ≥ 0.619 proved). The resulting penny
+  constraint is the paper's θ₄-range condition 2√3 sin(πθ₄/6) ≥ 1. Numerics: the sets are pairwise
+  ≥ 1.457 apart at 1000 admissible samples (samples violating the penny constraint are rejected).
+- **m = 6: 640/640 cases close** (no-break 256, h1 128, h2 128, h3 128). Certificates: 628 cases in
+  `results/1b_forcing.jsonl` (no forcing), 4 in `results/1c_forcing.jsonl`, 2 in `results/1d_forcing.jsonl`.
+- **Rigor status (decision): m = 6 verdicts are float-based** (branch-and-bound with margin 1e-9).
+  Only the tangent pairs and the guard bounds are interval-rigorous. No exact certificates will be
+  produced for m = 6; full rigor is reserved for m = 5, if it closes.
+
+### Milestone 2, first pass (m = 5, c = 5/19, deletion: 5|N(S)| ≤ 14|S|, expansion |T| ≤ 5)
+- `src/strip.py` generalised: `python strip.py 7 5` writes `cases/m5/` (L = 7: p0..p7, q0..q6,
+  t1..t4). Breaks h ∈ {1,2,3,4} plus no-break (de Groot's Lemma 3.6 is specific to m = 6, so no
+  restriction). Pair checks: 0 problems, 0 undecided.
+- Structural facts carried over, with their m = 5 status:
+  - Lemma 3.3 (q_i has exactly two further neighbours, 1 ≤ i ≤ L−2): its set S_i has size
+    ⌈(i+1)/2⌉ + 2 (odd i) or i/2 + 3 (even i), so it is ≤ 5 for i ≤ 5. It holds for m = 5.
+  - Lemmas 3.1, 3.4, 3.5, 3.8, 3.9 (one break, (3.6)): geometric, independent of m.
+  - **Assumed, to be proved by hand:** the curvature step gives, for m = 5, an anchored run
+    p0..p7 (deg p0 = 3, deg p1..p7 = 4, triangular edges, total turn < π/3), as Lemma 2.8 does for m = 6.
+- `src/run_cases.py M check|force STEM [--general G] [--tangent]`: generic runner with ASCII pictures.
+- Results (`results/2_check_m5.jsonl`; `results/2_forcing_m5.{jsonl,log}`; open-case pictures in
+  `results/2_forcing_m5_open.txt`). Forcing used equality forcing, the larger-set lever up to size 15
+  (19 steps used it, sizes 7-10), (3.6), tangency proofs and the relaxed guard. Run time 4 min.
+
+  | type | cases | close, degree facts only | close after forcing | open |
+  | --- | --- | --- | --- | --- |
+  | no-break | 64 | 60 | 64 | 0 |
+  | h1 | 32 | 28 | 32 | 0 |
+  | h2 | 32 | 26 | 26 | 6 |
+  | h3 | 32 | 26 | 28 | 4 |
+  | h4 | 32 | 32 | 32 | 0 |
+  | total | 192 | 172 | 182 | 10 |
+
+- Open (fewest positive turns first):
+  - h2: zzpzzz, pzpzzz, zzpzpz, zzpzzp, pzpzpz, pzpzzp;
+  - h3: zzzpzz, pzzpzz, zzzpzp, pzzpzp.
+  Every one stalls the same way: no forcible tight set of any size (best expansion value −1), and
+  the best deletion value is −1. So the best set misses 5|N(S)| ≤ 14|S| by one unit of
+  14|S| − 5|N(S)|. No skipped points and no undecided relations: the stall is in the forcing rules,
+  not in the oracle. The forced patches lie over p1..p6 (pictures in the file).
+
+Open questions:
+- Hand proof of the m = 5 strip (curvature + anchoring) is needed before any m = 5 result counts.
+- Forcing only places points in exact gaps (one class). The stalls suggest a branching rule:
+  for a vertex v of a near-deletable set, either v has fewer further neighbours than counted (the
+  deletion count drops) or all its slots are filled (positions forced in exact gaps).

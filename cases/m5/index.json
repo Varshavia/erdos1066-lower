@@ -1,0 +1,76 @@
+{
+ "m": 5,
+ "L": 7,
+ "types": {
+  "nobreak": {
+   "file": "nobreak.jsonl",
+   "cases": 64,
+   "cases_with_unk": 0,
+   "adj": 2096,
+   "sep": 8848,
+   "unk": 0,
+   "float": 5536,
+   "bad": 0
+  },
+  "h1": {
+   "file": "h1.jsonl",
+   "cases": 32,
+   "cases_with_unk": 0,
+   "adj": 960,
+   "sep": 3936,
+   "unk": 0,
+   "float": 2624,
+   "bad": 0
+  },
+  "h2": {
+   "file": "h2.jsonl",
+   "cases": 32,
+   "cases_with_unk": 0,
+   "adj": 952,
+   "sep": 3944,
+   "unk": 0,
+   "float": 2728,
+   "bad": 0
+  },
+  "h3": {
+   "file": "h3.jsonl",
+   "cases": 32,
+   "cases_with_unk": 0,
+   "adj": 952,
+   "sep": 3944,
+   "unk": 0,
+   "float": 2728,
+   "bad": 0
+  },
+  "h4": {
+   "file": "h4.jsonl",
+   "cases": 32,
+   "cases_with_unk": 0,
+   "adj": 960,
+   "sep": 3936,
+   "unk": 0,
+   "float": 2624,
+   "bad": 0
+  }
+ },
+ "schema": {
+  "id": "m{m}-{nb|h1|h2|h3}-{turn states theta_1..theta_{L-1}}",
+  "turns": "'z' = 0, 'p' > 0, for theta_1..theta_{L-1} (units pi/3, clockwise)",
+  "edge_class": "class of e_j; edges in one class are parallel, class c has direction exp(-i pi/3 Psi_c)",
+  "vertices": "name -> [[class, r, s], ...] meaning sum (r + s w) E_class, w = exp(i pi/3); p0 = []",
+  "unknown_vertices": "named vertices with undetermined position",
+  "pairs": "oracle verdict for positioned pairs: adj | sep | unk (| overlap | same); '*' = float branch-and-bound",
+  "constraints": "linear constraints on theta_1..theta_{L-1} in units of pi/3, besides theta >= 0 and the states",
+  "witness": "admissible theta values (units pi/3) showing the case is nonempty",
+  "facts": "structural facts from the paper (degrees, neighbourhoods), source lemma attached",
+  "stats": "counts of pair verdicts"
+ },
+ "breaks": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "problems": [],
+ "n_problems": 0
+}
