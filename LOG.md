@@ -339,3 +339,85 @@ Open questions:
   patch is always deletable. The question is whether the forcing can ever reach such a patch, or whether there
   is a locally consistent configuration (a penny packing around the strip in which every independent S near
   the strip has 5|N(S)| > 14|S|) that defeats any argument confined to a neighbourhood of the strip.
+
+## 2026-12-03: sub-step 2c, obstruction test for the 10 open m = 5 cases
+
+Goal: decide whether the 2b stall is a real obstruction. Is there a locally consistent picture around the
+strip in which no independent S near the strip is deletable (5|N(S)| ≤ 14|S|)?
+
+### Method (`src/obstruction.py CASE R...`)
+- **Fill.** Place the case's strip p0..p7, q0..q6 and its t_i for a concrete turn vector. Each straight piece of
+  the strip (edge class) carries its own triangular lattice on the interior side; class 0 also gets the apex p−1
+  left of q0. Every lattice point within Euclidean distance R + 2 is offered to the class of its nearest
+  strip edge. Points are kept greedily, nearest to the strip first, if they are at distance ≥ 1 from all
+  kept points. Edges are the unit pairs (tolerance 1e-7). Region = graph distance ≤ R from {p0..p7}.
+- **Search.** S ranges over vertices at graph distance ≤ R − 2, so every neighbour of S is in the fill.
+  - Strip vertices p_i, q_i, t_i are allowed in S.
+  - Counting is conservative: N(S) = kept neighbours of S, plus for each v in S the further unit
+    neighbours that could fit in v's angular gaps (gap g holds ≤ ⌈g/60°⌉ − 1). The count is capped by the degree
+    facts (deg p0 = 3, deg p1..p7 = 4, otherwise 6).
+  - A set found is therefore deletable for every completion of the fill, provided S itself is present.
+- **Solver.** Exact ILP (HiGHS via scipy.optimize.milp; scipy 1.18.1 installed this session). It maximises
+  14|S| − 5·UB(N(S)) with S independent and nonempty. All instances solved to optimality in ≤ 6 s.
+  pysat RC2 was tried first and took 484 s at R = 6.
+- **Configurations per case.**
+  - (i) Full lattice, all turns 0. This is the most favourable fill, but it violates the break (s_h = r_{h+1}).
+  - (ii) Break respected: 4 random admissible turn vectors with p-turns > 0, total < 60°, (3.6), and
+    |s_h − r_{h+1}| ≥ 1.
+- **Validity check of each fill.** Checked: deg p0 ≤ 3, deg p1..p6 = 4, q1..q5 have exactly two further
+  neighbours, and no common neighbour of q_h, q_{h+1} other than p_{h+1} (break kept). Samples that fail
+  (some q1/q5 get only one further neighbour) are excluded below. 1–4 valid samples per case.
+  Not checked: the remaining case facts (p−1 conditions, the "extra ≤ 2" entries).
+- R = 4..10 for all 10 cases; R = 11, 12 were also run for h2 pzpzzp and h3 pzzpzp.
+  Total compute is about 2 minutes. Results: `results/2c_obstruction.jsonl` (sets with coordinates) and
+  `results/2c_obstruction_<case>.log`.
+
+### Results
+"found from R" = smallest R at which a deletable S exists; at that R it exists in every valid sample.
+Below that R, no valid sample has one. reach = largest graph distance from the strip of a member of S.
+
+| case | full lattice: R=4 | full: found from | break respected: not found at | found from | size, reach | strip part of S |
+| --- | --- | --- | --- | --- | --- | --- |
+| h3 zzzpzz | not found | R=5 (size 10, reach 3) | R=4,5,6 | R=7 | 9, 5 | p0 p3 q1 t2 |
+| h3 zzzpzp | not found | R=5 | R=4,5,6 | R=7 | 9, 5 | p0 p3 q1 t2 |
+| h2 zzpzzz | not found | R=5 | R=4,5,6 | R=7 | 16, 5 | p0 p2 p4 p7 q5 t3 |
+| h2 pzpzzz | not found | R=5 | R=4,5,6 | R=7 | 16, 5 | p0 p2 p4 p7 q5 t3 |
+| h3 pzzpzz | not found | R=5 | R=4..7 | R=8 | 20, 6 | p0 p2 p4 p7 q5 |
+| h2 zzpzpz | not found | R=5 | R=4..8 | R=9 | 14, 7 | p0 p3 q1 |
+| h2 zzpzzp | not found | R=5 | R=4..8 | R=9 | 14, 7 | p0 p3 q1 |
+| h2 pzpzpz | not found | R=5 | R=4..8 | R=9 | 20, 7 | p0 p2 p4 p6 |
+| h2 pzpzzp | not found | R=5 | R=4..9 | R=10 | 19, 8 | p7 |
+| h3 pzzpzp | not found | R=5 | R=4..9 | R=10 | 19, 8 | p7 |
+
+- **Full lattice, h3 zzzpzz, R = 5.** S = {p0, p3, p6, q1, q4, t2} plus 4 lattice points, written a + bω:
+  (−1,2), (5,2), (0,3), (3,3). This is a patch of the √3-sublattice {a − b ≡ 0 mod 3}. |S| = 10, UB = 27,
+  14·10 − 5·27 = 5 ≥ 0, reach 3. All 10 cases have the same kind of set at R = 5.
+- **Break respected, h3 zzzpzz, R = 7** (θ4 = 50.5°). S = {p0, p3, q1, t2} plus
+  (−1,2), (0,3), (−2,4), (1,4), (−1,5): again a √3-sublattice patch, now growing upward over the flat part p0..p3.
+  |S| = 9, UB = 25, value 1, reach 5.
+- With the break respected, a patch that straddles the break no longer fits the lattice. The deletable
+  set has to grow on one flat side of the break, upward, so the radius needed rises to 7–10.
+
+### Verdict
+1. **There is a hard radius floor.** Each not-found fill satisfies the checked facts and has all
+   distances ≥ 1, so it is a consistent local picture.
+   - Within it, no independent S lying within graph distance R − 2 of the strip is deletable, even with
+     conservative counting.
+   - Hence no argument that only uses deletion or tight sets within that distance (and only the checked facts)
+     can close the case. The floor holds already at R = 4 for every case, even in the full lattice.
+   - With the break respected, the floor is R = 6 (h3 zzzpzz, h3 zzzpzp, h2 zzpzzz, h2 pzpzzz) up to R = 9
+     (h2 pzpzzp, h3 pzzpzp): S would have to reach 5–8 steps from the strip.
+   - The 2a/2b forcing positions points only out to about 3 layers (see the 2b pictures). So for any strip-local
+     argument of the 1b–2b kind, the stall is a real obstruction, not a search-limit artefact.
+2. **Not an obstruction to m = 5 itself, as far as tested.** In every tested fill a deletable √3-sublattice
+   patch exists once R is large enough, so none of these fills is a counterexample.
+3. **Caveats.**
+   - Only greedy lattice fills were tested, with 4 turn samples per case.
+   - Some case facts are unchecked.
+   - Floats are used (tolerance 1e-7).
+   - A sparser fill (missing points, degree-3 interior vertices) could need a larger radius or have no
+     deletable set at all. This was not tested.
+   - "Not found" is a certificate only for the specific fill.
+
+Open question: is there an adversarial sub-fill (a subset of lattice positions, min degree ≥ 3, case facts)
+with no deletable set at any radius? That would be a genuine local counterexample to the strip method at m = 5.

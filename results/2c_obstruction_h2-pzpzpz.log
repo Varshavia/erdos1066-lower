@@ -1,0 +1,36 @@
+m5-h2-pzpzpz
+  full lattice (all turns 0)   R=4 region=  60 inner=  30 not found value=  -1 |S|=  6 UB=  17 strip-part=['p0', 'p3', 'p6', 'q1', 'q4'] reach=2 facts=['s2 = r3 (break not respected)'] 0.1s optimal
+  full lattice (all turns 0)   R=5 region=  78 inner=  44 FOUND     value=   5 |S|= 10 UB=  27 strip-part=['p0', 'p3', 'p6', 'q1', 'q4'] reach=3 facts=['s2 = r3 (break not respected)'] 0.1s optimal
+  full lattice (all turns 0)   R=6 region=  98 inner=  60 FOUND     value=  11 |S|= 14 UB=  37 strip-part=['p0', 'p3', 'p6', 'q1', 'q4'] reach=4 facts=['s2 = r3 (break not respected)'] 0.2s optimal
+  full lattice (all turns 0)   R=7 region= 120 inner=  78 FOUND     value=  22 |S|= 23 UB=  60 strip-part=['p0', 'p3', 'p6', 'q1', 'q4'] reach=5 facts=['s2 = r3 (break not respected)'] 0.2s optimal
+  full lattice (all turns 0)   R=8 region= 144 inner=  98 FOUND     value=  35 |S|= 30 UB=  77 strip-part=['p0', 'p3', 'p6', 'q1', 'q4'] reach=6 facts=['s2 = r3 (break not respected)'] 0.3s optimal
+  full lattice (all turns 0)   R=9 region= 170 inner= 120 FOUND     value=  50 |S|= 35 UB=  88 strip-part=['p0', 'p3', 'p6', 'q1', 'q4'] reach=7 facts=['s2 = r3 (break not respected)'] 0.6s optimal
+  full lattice (all turns 0)   R=10 region= 198 inner= 144 FOUND     value=  70 |S|= 45 UB= 112 strip-part=['p0', 'p3', 'p6', 'q1', 'q4'] reach=8 facts=['s2 = r3 (break not respected)'] 0.9s optimal
+  break respected              R=4 region=  65 inner=  31 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=['q1 has 1 further neighbours'] 0.0s optimal
+  break respected              R=5 region=  87 inner=  46 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=['q1 has 1 further neighbours'] 0.1s optimal
+  break respected              R=6 region= 111 inner=  65 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=['q1 has 1 further neighbours'] 0.1s optimal
+  break respected              R=7 region= 138 inner=  87 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=['q1 has 1 further neighbours'] 0.2s optimal
+  break respected              R=8 region= 168 inner= 111 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=['q1 has 1 further neighbours'] 0.2s optimal
+  break respected              R=9 region= 202 inner= 138 FOUND     value=   0 |S|= 20 UB=  56 strip-part=['p0', 'p2', 'p4', 'p6'] reach=7 facts=['q1 has 1 further neighbours'] 0.3s optimal
+  break respected              R=10 region= 238 inner= 168 FOUND     value=   9 |S|= 26 UB=  71 strip-part=['p0', 'p2', 'p4', 'p6'] reach=8 facts=['q1 has 1 further neighbours'] 0.3s optimal
+  break respected              R=4 region=  64 inner=  31 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=['q1 has 1 further neighbours'] 0.1s optimal
+  break respected              R=5 region=  85 inner=  46 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=['q1 has 1 further neighbours'] 0.1s optimal
+  break respected              R=6 region= 109 inner=  64 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=['q1 has 1 further neighbours'] 0.1s optimal
+  break respected              R=7 region= 135 inner=  85 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=['q1 has 1 further neighbours'] 0.2s optimal
+  break respected              R=8 region= 166 inner= 109 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=['q1 has 1 further neighbours'] 0.3s optimal
+  break respected              R=9 region= 199 inner= 135 FOUND     value=   0 |S|= 20 UB=  56 strip-part=['p0', 'p2', 'p4', 'p6'] reach=7 facts=['q1 has 1 further neighbours'] 0.3s optimal
+  break respected              R=10 region= 235 inner= 166 FOUND     value=   9 |S|= 26 UB=  71 strip-part=['p0', 'p2', 'p4', 'p6'] reach=8 facts=['q1 has 1 further neighbours'] 0.3s optimal
+  break respected              R=4 region=  63 inner=  31 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=ok 0.1s optimal
+  break respected              R=5 region=  84 inner=  46 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=ok 0.1s optimal
+  break respected              R=6 region= 108 inner=  63 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=ok 0.1s optimal
+  break respected              R=7 region= 136 inner=  84 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=ok 0.2s optimal
+  break respected              R=8 region= 166 inner= 108 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=ok 0.2s optimal
+  break respected              R=9 region= 198 inner= 136 FOUND     value=   0 |S|= 20 UB=  56 strip-part=['p0', 'p2', 'p4', 'p6'] reach=7 facts=ok 0.2s optimal
+  break respected              R=10 region= 234 inner= 166 FOUND     value=   9 |S|= 26 UB=  71 strip-part=['p0', 'p2', 'p4', 'p6'] reach=8 facts=ok 0.3s optimal
+  break respected              R=4 region=  65 inner=  31 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=ok 0.1s optimal
+  break respected              R=5 region=  86 inner=  46 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=ok 0.1s optimal
+  break respected              R=6 region= 110 inner=  65 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=ok 0.2s optimal
+  break respected              R=7 region= 137 inner=  86 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=ok 0.2s optimal
+  break respected              R=8 region= 167 inner= 110 not found value=  -1 |S|=  1 UB=   3 strip-part=['p0'] reach=0 facts=ok 0.3s optimal
+  break respected              R=9 region= 199 inner= 137 FOUND     value=   0 |S|= 20 UB=  56 strip-part=['p0', 'p2', 'p4', 'p6'] reach=7 facts=ok 0.4s optimal
+  break respected              R=10 region= 235 inner= 167 FOUND     value=   9 |S|= 26 UB=  71 strip-part=['p0', 'p2', 'p4', 'p6'] reach=8 facts=ok 0.4s optimal
