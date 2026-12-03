@@ -421,3 +421,71 @@ Below that R, no valid sample has one. reach = largest graph distance from the s
 
 Open question: is there an adversarial sub-fill (a subset of lattice positions, min degree ≥ 3, case facts)
 with no deletable set at any radius? That would be a genuine local counterexample to the strip method at m = 5.
+
+## 2026-12-03: sub-step 2d, adversarial sub-fill search on h3 zzzpzz (θ4 = 50.5°)
+
+**Limitation (applies to everything below): the model is LATTICE-ONLY.** Every non-strip vertex is a point
+of one edge-class lattice. Off-lattice points (in particular at the break p4, where the two lattices meet
+along a fault) are not modelled. Candidates are only on the interior side of the strip polyline; its lines
+are extended beyond p0 and p7, so nothing lies below the extended lines.
+
+### Method (`src/adversary.py CASE THETA R... [--clean] [--time T]`)
+- **Variables:** z_x ∈ {0,1} for every lattice position at Euclidean distance ≤ R from the strip, from
+  both class lattices within a band of 1 around the fault. Strip points are fixed present.
+  Points closer than 1 exclude each other; edges are unit distances.
+- **Case facts:**
+  - deg p0 = 3 (exactly one p−1).
+  - p−1: deg ≤ 4; deg 4 only if p−1 ~ q0; ≤ 2 neighbours besides p0, q0; not adjacent to p_j, q_j, t_j (j ≥ 1).
+  - deg p1..p6 = 4, and these are exactly the strip neighbours.
+  - deg p7 = 4.
+  - q1..q5 have exactly two neighbours outside {p_i, p_{i+1}, q_{i−1}, q_{i+1}}.
+  - q3, q4 have no common neighbour besides p4 (s3 ≠ r4).
+  - Min degree ≥ 3 at distance ≤ R − 2.
+- **Deletion cuts (lazy):**
+  - The proposed cut "not all of S present" is unsound, because more neighbours can make S non-deletable.
+  - Used instead: all of S present ⇒ Σ_{u∈Γ(S)} z_u ≥ ⌊14|S|/5⌋ + 1, written in linear form.
+  - Independent pairs at distance < 2 are added upfront.
+  - Separation is an exact ILP (HiGHS) for the smallest independent S with 14|S| − 5|N(S)| ≥ 0, at distance ≤ R − 2,
+    strip vertices included; up to 10 sets per round. The master prefers dense fills.
+  - A first version, with max-value separation and objective 0, did not converge: large S and weak cuts, 196 rounds at R = 6.
+- **Survivor recheck:** a second, independent ILP (max of 14|S| − 5|N(S)|, gap 0), plus distance, degree and
+  min-degree checks.
+
+### Strict lattice-only model: infeasible at R = 6
+- Infeasible after 3 rounds (20 cuts, < 1 min). Monotone in R, since the constraints at R = 6 are a subset
+  of those at R ≥ 6. So no strict lattice-only fill survives at any R ≥ 6.
+- **This is an artefact.** Every blocking set is a near-deletable strip core plus one low-degree vertex.
+  Example: {p0, p2, p4} has |N| = 9 and value −3, so any degree-3 vertex sharing a neighbour with it closes it,
+  e.g. {p0, p2, p4, x126}: |N| = 11, value 1. The low-degree vertices are either
+  - on the fault next to p4 (x126 and x56: degree 3, at 1.7 and 2.6 from p4), or
+  - boundary vertices on the extended line left of p0 (x21, x28).
+  Both come from the model: off-lattice points or points below the extended line would raise their degree.
+
+### Clean variant (`--clean`)
+- Only "clean" vertices may enter S or get the min-degree rule. A vertex is clean if each of its six own-lattice
+  unit positions is modelled or truly excluded (closer than 1 to a strip point, or below an actual strip edge),
+  and no other-lattice position lies within distance 2. p0..p7 are always clean (exact degree facts).
+- p−1, U7a, U7b, s3 and r4 get virtual off-lattice stand-ins, each adjacent only to its anchor. This can only
+  overcount N(S), so cuts stay valid.
+
+| R | positions | clean inside | result | rounds | cuts | time |
+| --- | --- | --- | --- | --- | --- | --- |
+| 6 | 195 | 30 | survivor (exact max value −1, i.e. only {p0}-type sets) | 1 | 0 | < 1 s |
+| 8 | 324 | 54 | survivor (recheck: no violations, max value −1, optimal) | 1 | 0 | < 1 s |
+| 10 | 460 | 97 | survivor (recheck: no violations, max value −1, optimal) | 1 | 0 | 1 s |
+| 12 | 618 | 146 | open at the time box: deletable sets of size 15–20 (value 0..3) in every round | 5 | 47 | 8 min (≈ 100 s per separation) |
+
+- Survivors are in `results/2d_survivor_m5-h3-zzzpzz_R{6,8,10}_th50p5_clean.{json,svg}`; the SVG shows
+  strip in red, clean points in blue, others in grey.
+- Logs: `results/2d_adversary_clean_R*.log`, `results/2d_adversary.jsonl`.
+- **The survivors are weak.** They are the first, densest fill, and they survive only because the clean region is
+  small. At R = 12 the same kind of dense fill has deletable sets of 15–20 clean vertices.
+- Trend: the smallest survivor R is not meaningful. Survival up to R = 10 reflects the clean region, not the
+  configuration. At R = 12 the search had not converged, with separation the bottleneck.
+
+### Verdict so far
+- The strict lattice-only model is infeasible, but only because of fault and boundary artefacts.
+- The clean model survives as long as too few vertices are clean (R ≤ 10).
+- Neither settles whether a genuine local counterexample exists.
+- What decides it is the region next to the break: the blocking sets need low-degree vertices there,
+  and only an off-lattice model of the fault can say whether such vertices are forced.

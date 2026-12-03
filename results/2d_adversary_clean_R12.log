@@ -1,0 +1,7 @@
+R=12 theta=[0.0, 0.0, 0.0, 50.5, 0.0, 0.0] clean=True: 618 positions, 146 inside, 586 conflicts, 593 pair cuts, build 0.1s
+  it 1: master 0.0s |V|=436  sep 103.4s  min deletable |S|=20 value 0  new cuts 7  total cuts 0
+  it 2: master 0.0s |V|=434  sep 120.9s  min deletable |S|=17 value 3  new cuts 10  total cuts 7
+  it 3: master 0.1s |V|=434  sep 105.6s  min deletable |S|=18 value 2  new cuts 10  total cuts 17
+  it 4: master 0.1s |V|=433  sep 95.9s  min deletable |S|=18 value 2  new cuts 10  total cuts 27
+  it 5: master 0.1s |V|=433  sep 115.8s  min deletable |S|=15 value 0  new cuts 10  total cuts 37
+R=12: timeout after 5 iterations, 47 cuts

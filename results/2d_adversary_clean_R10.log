@@ -1,0 +1,4 @@
+R=10 theta=[0.0, 0.0, 0.0, 50.5, 0.0, 0.0] clean=True: 460 positions, 97 inside, 432 conflicts, 353 pair cuts, build 0.1s
+  it 1: master 0.0s |V|=324  sep 1.1s  min deletable |S|=0 value -1  new cuts 0  total cuts 0
+  SURVIVOR at R=10 after 1 iterations; recheck violations=none, exact best value -1 (optimal=True); saved 2d_survivor_m5-h3-zzzpzz_R10_th50.5_clean.json/.svg
+R=10: survivor after 1 iterations, 0 cuts
