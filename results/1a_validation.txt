@@ -1,0 +1,13 @@
+m=6 L=6: oracle: stuck: |K|=20, steps=1, best forcing value -1
+         forcing.py: stuck: |K|=20, steps=1, best forcing value -1
+         identical outcome, patch and set: True; adjacency cross-checks: 36; 0.0s
+m=6 L=7: oracle: contradiction by deletion: |K|=31, |S|=10, steps=4
+         forcing.py: contradiction by deletion: |K|=31, |S|=10, steps=4
+         identical outcome, patch and set: True; adjacency cross-checks: 124; 0.2s
+m=6 L=8: oracle: contradiction by deletion: |K|=33, |S|=11, steps=5
+         forcing.py: contradiction by deletion: |K|=33, |S|=11, steps=5
+         identical outcome, patch and set: True; adjacency cross-checks: 164; 0.2s
+m=6 L=9: oracle: contradiction by deletion: |K|=30, |S|=10, steps=2
+         forcing.py: contradiction by deletion: |K|=30, |S|=10, steps=2
+         identical outcome, patch and set: True; adjacency cross-checks: 82; 0.1s
+VALIDATION PASSED

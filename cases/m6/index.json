@@ -1,0 +1,60 @@
+{
+ "m": 6,
+ "L": 9,
+ "types": {
+  "nobreak": {
+   "file": "nobreak.jsonl",
+   "cases": 256,
+   "cases_with_unk": 0,
+   "adj": 11328,
+   "sep": 65472,
+   "unk": 0,
+   "float": 46128,
+   "bad": 0
+  },
+  "h1": {
+   "file": "h1.jsonl",
+   "cases": 128,
+   "cases_with_unk": 0,
+   "adj": 5312,
+   "sep": 30016,
+   "unk": 0,
+   "float": 21768,
+   "bad": 0
+  },
+  "h2": {
+   "file": "h2.jsonl",
+   "cases": 128,
+   "cases_with_unk": 0,
+   "adj": 5280,
+   "sep": 30048,
+   "unk": 0,
+   "float": 22256,
+   "bad": 0
+  },
+  "h3": {
+   "file": "h3.jsonl",
+   "cases": 128,
+   "cases_with_unk": 0,
+   "adj": 5280,
+   "sep": 30048,
+   "unk": 0,
+   "float": 22400,
+   "bad": 0
+  }
+ },
+ "schema": {
+  "id": "m{m}-{nb|h1|h2|h3}-{turn states theta_1..theta_{L-1}}",
+  "turns": "'z' = 0, 'p' > 0, for theta_1..theta_{L-1} (units pi/3, clockwise)",
+  "edge_class": "class of e_j; edges in one class are parallel, class c has direction exp(-i pi/3 Psi_c)",
+  "vertices": "name -> [[class, r, s], ...] meaning sum (r + s w) E_class, w = exp(i pi/3); p0 = []",
+  "unknown_vertices": "named vertices with undetermined position",
+  "pairs": "oracle verdict for positioned pairs: adj | sep | unk (| overlap | same); '*' = float branch-and-bound",
+  "constraints": "linear constraints on theta_1..theta_{L-1} in units of pi/3, besides theta >= 0 and the states",
+  "witness": "admissible theta values (units pi/3) showing the case is nonempty",
+  "facts": "structural facts from the paper (degrees, neighbourhoods), source lemma attached",
+  "stats": "counts of pair verdicts"
+ },
+ "problems": [],
+ "n_problems": 0
+}
