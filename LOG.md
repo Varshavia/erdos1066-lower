@@ -489,3 +489,70 @@ are extended beyond p0 and p7, so nothing lies below the extended lines.
 - Neither settles whether a genuine local counterexample exists.
 - What decides it is the region next to the break: the blocking sets need low-degree vertices there,
   and only an off-lattice model of the fault can say whether such vertices are forced.
+
+## 2026-12-03: sub-step 2e, off-lattice break region of h3 zzzpzz (time box 60 min)
+
+### Question 2 answered: YES, x126 and x56 can have degree ≥ 4 (rigorous witness)
+- `src/witness.py` gives a lattice configuration at θ4 = 50.5° = 101π/360, R = 6, satisfying:
+  - all case facts;
+  - penny distances and minimum degree ≥ 3 inside;
+  - the upfront pair cuts;
+  - deg x126 (= r4) = 4 and deg x56 = 4.
+- **Exactness:** every point is p_start(c) + (a + bω)E_c with integers a, b, and edges are lattice-unit pairs.
+  All other pairs are proved > 1 with mpmath intervals at 120 bits; no pair was left unproved.
+- Verified: deg p0 = 3, deg p1..p7 = 4, q1..q5 have exactly two extra neighbours, no inner vertex has degree < 3.
+- The lazy deletion cuts are not imposed, and this fill does have a deletable set ({p0, p2, p4, x114, x126}).
+  So it is not a counterexample; it only shows the degree claim was wrong.
+- Files: `results/2e_witness_th50p5.json` (exact lattice coordinates) and `.svg` (picture).
+- In the strict lattice model without cuts, deg ≥ 4 for x126 and x56 together is feasible at θ4 = 50.5°.
+  At θ4 = 40° it is infeasible. At θ4 = 33° the model is infeasible even without cuts, because the lattice
+  positions of s3 and r4 collide (a lattice artefact).
+- Consequence: item 3 (re-running R = 6 with "deg < 4" as a proved fact) does not apply. My 2d diagnosis
+  ("the infeasibility rests on low-degree fault vertices") was too simple and is corrected here.
+
+### What the strict R = 6 infeasibility actually rests on
+`src/iis.py` runs a deletion filter over the lazy cuts: drop each cut and keep the drop if the model stays
+infeasible. Results are in `results/2e_iis_th*.json`.
+- **θ4 = 50.5°:** 20 cuts shrink to 2.
+  - {q0, p2, q3, t1, x35}, with x35 = p−1 at 180°.
+  - {p1, q2, x36, x42, x55}, with x36 = p−1 at 120° and x55 = lattice s3.
+  - Since exactly one of x35, x36 is present, the core rests on p−1 restricted to two lattice positions
+    and on s3 at its lattice spot.
+- **θ4 = 40°:** 20 cuts shrink to 2, both genuine deletion-lemma requirements at the break vertices.
+  - S_A = {p0, q1, p3, s3}: |N| ≥ 12, so s3 needs ≥ 3 neighbours outside
+    N_A = {p−1, p1, q0, p2, q2, r1, t1, p4, q3}.
+  - S_B = {p0, p2, q3, p5, r4}: |N| ≥ 15, so r4 needs ≥ 3 neighbours outside
+    N_B = {p−1, p1, q0, p3, q1, q2, p4, q4, t2, s3, p6, q5}.
+
+### Off-lattice model of S_A, S_B
+- **Continuous model** (`src/breakregion.py`):
+  - s3 = q3 + u(φ) and r4 = q4 + u(ψ); s3's and r4's free neighbours are s3 + u(α_i) and r4 + u(β_j).
+  - Options: s3 ~ t2 (exact 60°) and r4 ~ t4 (exact 60°).
+  - Penny constraints: strictly > 1 to strip points whose neighbour lists are closed (p_i, q1..q5); ≥ 1 to
+    t_i, q0, q6 and between free points.
+  - Search: maximise the minimum slack by differential evolution.
+  - Results:
+
+    | θ4 | 30.5 | 34 | 38 | 40 | 42 | 45 | 48 | 50.5 | 55 | 59.9 |
+    | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+    | slack | −0.109 | −0.079 | −0.046 | −0.029 | −0.013 | +0.012 | +0.036 | +0.056 | +0.091 | +0.129 |
+
+    The slack is roughly linear in θ4 and crosses zero at about 43.5°. The best layout always uses s3 ~ t2 and r4 ~ t4.
+  - This is heuristic, and it does not allow shared neighbours of s3 and r4, or s3 ~ r4.
+    **A negative slack is not a proof.**
+- **Decoupled capacity relaxation** (`src/breakcap.py`):
+  - It counts unit-neighbour capacity in the free arcs around s3 and around r4, with obstacles from strip
+    points and from each other, plus the s3 ~ r4 option.
+  - It drops the constraints between the two groups of free neighbours.
+  - It is FEASIBLE at θ4 = 40° and 50.5°.
+  - So below about 43.5° the obstruction, if real, comes from s3's and r4's free neighbours crowding each
+    other in the wedge above p4. Only a coupled analysis, including shared neighbours, can decide it.
+
+### Status for h3 zzzpzz
+- Nothing new is proved.
+- **Numerically:** for θ4 ≳ 43.5° the break vertices can meet S_A and S_B.
+- **Undecided:** for θ4 ∈ [30°, 43.5°] the uncoupled search fails, but the relaxation succeeds.
+- **What would close part of the case:** a rigorous "no" for θ4 ∈ [30°, θ*], from an interval
+  branch-and-bound over (θ4, φ, ψ, α, β) that includes the shared-neighbour options.
+
+`docs/SUMMARY.md` started (2 pages: m = 6, m = 5, open question, caveats).
