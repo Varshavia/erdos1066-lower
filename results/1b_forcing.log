@@ -1,0 +1,5 @@
+nobreak {'closed': 256} 31.9s
+h1 {'closed': 128} 34.5s
+h2 {'closed': 126, 'open': 2} 83.7s
+h3 {'open': 4, 'closed': 124} 168.7s
+{"nobreak": {"closed": 256}, "h1": {"closed": 128}, "h2": {"closed": 126, "open": 2}, "h3": {"open": 4, "closed": 124}}

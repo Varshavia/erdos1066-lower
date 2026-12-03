@@ -67,9 +67,11 @@ def build_case(L, states, h, m=6):
         {"lemma": "2.8, 4.2", "v": "p0", "deg": 3, "nbrs": ["p-1", "p1", "q0"]},
         {"lemma": "4.2", "v": f"p{L}", "deg": 4, "nbrs": [f"p{L - 1}", f"q{L - 1}", "U9a", "U9b"],
          "note": "U9a, U9b undetermined (may coincide with named vertices)"},
-        {"lemma": "2.8", "v": "p-1", "note": "deg p-1 = 3, or deg p-1 = 4 and p-1 q0 is an edge"},
-        {"lemma": "3.1", "v": "p-1", "note": "distance > 1 from every p_j, q_j, t_j with j >= 1"},
-        {"lemma": "2.3", "note": "planar, max degree 6"},
+        {"lemma": "2.8", "v": "p-1", "deg_le": 4, "nbrs_include": ["p0"], "maybe": ["q0"], "extra_le": 2,
+         "note": "deg p-1 = 3, or deg p-1 = 4 and p-1 q0 is an edge"},
+        {"lemma": "3.1", "v": "p-1", "sep_from": "p_j, q_j, t_j (j >= 1)",
+         "note": "distance > 1 from every p_j, q_j, t_j with j >= 1"},
+        {"lemma": "2.3", "default_deg_le": 6, "note": "planar, max degree 6"},
     ]
     for i in range(1, L):
         facts.append({"lemma": "4.1", "v": f"p{i}", "deg": 4,
@@ -80,7 +82,8 @@ def build_case(L, states, h, m=6):
                       "cyclic": [s_name(i), r_name(i), f"q{i - 1}", f"p{i}", f"p{i + 1}", f"q{i + 1}"]})
     for a in range(1, L - 4):
         if all(x in tidx for x in (a, a + 1, a + 2)):
-            facts.append({"lemma": "3.5", "v": f"t{a + 1}",
+            facts.append({"lemma": "3.5", "v": f"t{a + 1}", "extra_le": 2,
+                          "besides": [f"t{a}", f"t{a + 2}", f"q{a + 1}", f"q{a + 2}"],
                           "note": f"|N(t{a + 1}) minus {{t{a}, t{a + 2}, q{a + 1}, q{a + 2}}}| <= 2"})
     if h is not None:
         facts.append({"lemma": "3.9", "note": f"s{h} != r{h + 1}; s{h} ~ q{h}, r{h + 1} ~ q{h + 1}"})

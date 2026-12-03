@@ -1,0 +1,5 @@
+nobreak {'closes': 256} 37.7s
+h1 {'tight': 4, 'closes': 124} 50.8s
+h2 {'tight': 4, 'closes': 124} 61.0s
+h3 {'tight': 4, 'closes': 124} 74.9s
+{"nobreak": {"closes": 256}, "h1": {"tight": 4, "closes": 124}, "h2": {"tight": 4, "closes": 124}, "h3": {"tight": 4, "closes": 124}}
