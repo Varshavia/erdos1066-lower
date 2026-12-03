@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\math-research\erdos1066\src\breakcap.py", line 162, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\PC\math-research\erdos1066\src\breakcap.py", line 153, in main
+    f"min(gotA-3, gotB-3) = {best[0]} at phi={best[1]:.2f} psi={best[2]:.2f} "
+                             ~~~~^^^
+TypeError: 'NoneType' object is not subscriptable

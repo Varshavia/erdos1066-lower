@@ -1,0 +1,36 @@
+  [30.000,30.125] not verified side=1 alpha=104.24 beta=31.32 s3-r4 lower d^2 0.80246
+  [30.125,30.250] not verified side=1 alpha=104.24 beta=31.32 s3-r4 lower d^2 0.80901
+  [30.250,30.375] not verified side=1 alpha=111.25 beta=28.07 s3-r4 lower d^2 0.81558
+  [30.375,30.500] not verified side=1 alpha=123.88 beta=26.74 s3-r4 lower d^2 0.82218
+  [30.500,30.625] not verified side=1 alpha=119.96 beta=26.77 s3-r4 lower d^2 0.82880
+  [30.625,30.750] not verified side=1 alpha=103.17 beta=30.54 s3-r4 lower d^2 0.83545
+  [30.750,30.875] not verified side=1 alpha=112.82 beta=35.51 s3-r4 lower d^2 0.84212
+  [30.875,31.000] not verified side=1 alpha=113.53 beta=34.46 s3-r4 lower d^2 0.84881
+  [31.000,31.125] not verified side=1 alpha=110.52 beta=34.46 s3-r4 lower d^2 0.85553
+  [31.125,31.250] not verified side=1 alpha=105.35 beta=38.66 s3-r4 lower d^2 0.86227
+  [31.250,31.375] not verified side=1 alpha=105.35 beta=38.66 s3-r4 lower d^2 0.86904
+  [31.375,31.500] not verified side=1 alpha=105.35 beta=38.66 s3-r4 lower d^2 0.87584
+  [31.500,31.625] not verified side=1 alpha=108.51 beta=31.51 s3-r4 lower d^2 0.88265
+  [31.625,31.750] not verified side=1 alpha=114.06 beta=27.92 s3-r4 lower d^2 0.88949
+  [31.750,31.875] not verified side=1 alpha=106.8 beta=27.07 s3-r4 lower d^2 0.89636
+  [31.875,32.000] not verified side=1 alpha=106.8 beta=27.07 s3-r4 lower d^2 0.90325
+  [32.000,32.125] not verified side=1 alpha=109.45 beta=32.84 s3-r4 lower d^2 0.91016
+  [32.125,32.250] not verified side=1 alpha=118.03 beta=32.84 s3-r4 lower d^2 0.91710
+  [32.250,32.375] not verified side=1 alpha=103.91 beta=37.23 s3-r4 lower d^2 0.92406
+  [32.375,32.500] not verified side=1 alpha=107.25 beta=29.17 s3-r4 lower d^2 0.93105
+  [32.500,32.625] not verified side=1 alpha=109.88 beta=39.55 s3-r4 lower d^2 0.93806
+  [32.625,32.750] not verified side=1 alpha=109.88 beta=39.55 s3-r4 lower d^2 0.94510
+  [32.750,32.875] not verified side=1 alpha=109.88 beta=39.55 s3-r4 lower d^2 0.95215
+  [32.875,33.000] not verified side=1 alpha=109.88 beta=39.55 s3-r4 lower d^2 0.95924
+  [33.000,33.125] not verified side=1 alpha=109.88 beta=39.55 s3-r4 lower d^2 0.96634
+  [33.125,33.250] not verified side=1 alpha=109.88 beta=39.55 s3-r4 lower d^2 0.97347
+  [33.250,33.375] not verified side=1 alpha=109.88 beta=39.55 s3-r4 lower d^2 0.98063
+  [33.375,33.500] not verified side=1 alpha=109.88 beta=39.55 s3-r4 lower d^2 0.98781
+  [33.500,33.625] not verified side=1 alpha=109.88 beta=39.55 s3-r4 lower d^2 0.99501
+  [33.625,33.750] VERIFIED side=1 alpha=107.93 beta=40.16 min d^2 lower bound 1.00224 (s3-r4)
+  [33.750,33.875] VERIFIED side=1 alpha=114.97 beta=41.34 min d^2 lower bound 1.00949 (s3-r4)
+  [33.875,34.000] VERIFIED side=1 alpha=115.08 beta=37.12 min d^2 lower bound 1.01676 (s3-r4)
+[34.000,34.500] VERIFIED side=1 alpha=105.22 beta=36.94 float slack +0.0405 min d^2 lower bound 1.01890 (s3-r4)
+[34.500,35.000] VERIFIED side=1 alpha=113.71 beta=35.8 float slack +0.0701 min d^2 lower bound 1.04820 (s3-r4)
+[35.000,35.500] VERIFIED side=1 alpha=108.44 beta=30.3 float slack +0.1002 min d^2 lower bound 1.07787 (s3-r4)
+[35.500,36.000] VERIFIED side=1 alpha=108.1 beta=33.99 float slack +0.1306 min d^2 lower bound 1.10792 (s3-r4)

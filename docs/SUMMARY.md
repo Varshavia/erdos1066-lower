@@ -54,9 +54,29 @@ m = 5, i.e. α(G) ≥ (5/19)n, with the same method. The details and dated entri
     - At θ4 = 50.5° they involve p−1 and s3.
   - The lattice vertices that were blamed (x126 = r4, x56) can have degree ≥ 4. An interval-verified
     configuration exists at θ4 = 50.5°.
-  - In an off-lattice search with continuous positions, both break requirements can be met numerically for
-    θ4 ≳ 43.5°, but not below. That search is heuristic and excludes shared neighbours, so it proves nothing
-    for θ4 < 43.5°.
+  - Without shared neighbours, the break requirements could only be met for θ4 ≳ 43.5°. 2f superseded this:
+    with a shared neighbour they can be met down to θ*.
+
+- **Break lemma (2f, interval-certified):**
+  - In h3 `zzzpzz`, s3 and r4 cannot both exist when θ4 < θ* = 2·arcsin(1/(2√3)) ≈ 33.557°.
+    This is a sharpening of (3.6), which only gives θ4 ≥ 30°.
+  - The same local geometry occurs at the break of all 10 open cases (θ_h = θ_{h+2} = 0); there it is argued,
+    not re-run.
+  - For θ4 ∈ [33.5578°, 60°] there are certified configurations, with one neighbour shared by s3 and r4, that
+    defeat the two deletion sets at the break. So h3 `zzzpzz` remains open for θ4 ≥ θ*.
+
+## Strategy (2f, see LOG for details)
+- **Step 0:** add θ_{h+1} ≥ θ* to the turn constraints and rerun forcing (cheap).
+- **Step 0b, an intermediate constant:**
+  - For 6/23 < c ≤ 5/19 the m = 5 strip structure should still apply (to be checked by hand), while the
+    deletion ratio relaxes towards 17/6.
+  - If all 10 cases close with certificates of ratio < 17/6, the result is α ≥ c·n for some c > 6/23,
+    already an improvement.
+- **Main method:** CEGAR on combinatorial types of the region within graph radius 7–10 of the strip
+  (exact deletion ILP as separation, interval B&B for realisability, exact lattice positions only where
+  triangles force them).
+- **Estimate:** 8–15 sessions. Closes all 10 at 5/19 with probability about 10–20%; Step 0b about 25–35% (a guess).
+  If only some close, there is no new unconditional bound.
 
 ## Open question
 Do the 10 open m = 5 cases close at all with a strip-local argument?
@@ -64,9 +84,9 @@ Do the 10 open m = 5 cases close at all with a strip-local argument?
 - Any proof needs sets reaching 5–8 steps from the strip.
 - The region near the break must be handled off-lattice.
 
-The most concrete subquestion: for h3 `zzzpzz` with θ4 ∈ [30°, 43.5°], can s3 and r4 meet their
-deletion-lemma requirements simultaneously, allowing shared neighbours? A rigorous "no" would close that part
-of the case.
+The most concrete subquestion: for h3 `zzzpzz` with θ4 ∈ [33.56°, 60°), which deletable sets reaching
+7 or more steps from the strip survive every off-lattice completion? (θ4 < 33.557° is excluded by the certified
+break lemma.)
 
 ## Caveats (all m = 5 results)
 - Verdicts are float-based, except where the LOG says "interval-verified".

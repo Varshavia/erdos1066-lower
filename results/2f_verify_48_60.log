@@ -1,0 +1,6 @@
+[48.000,50.000] VERIFIED side=1 alpha=99.79 beta=31.21 float slack +0.6596 min d^2 lower bound 1.38079 (c-b0)
+[50.000,52.000] VERIFIED side=1 alpha=98.14 beta=30.86 float slack +0.7167 min d^2 lower bound 1.43750 (c-b0)
+[52.000,54.000] VERIFIED side=1 alpha=96.45 beta=30.55 float slack +0.7753 min d^2 lower bound 1.49613 (c-b0)
+[54.000,56.000] VERIFIED side=1 alpha=94.7 beta=30.3 float slack +0.8361 min d^2 lower bound 1.55655 (c-b0)
+[56.000,58.000] VERIFIED side=1 alpha=92.88 beta=30.12 float slack +0.8994 min d^2 lower bound 1.61910 (c-b0)
+[58.000,60.000] VERIFIED side=1 alpha=90.99 beta=30.01 float slack +0.9654 min d^2 lower bound 1.68463 (c-b0)

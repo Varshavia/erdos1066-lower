@@ -1,0 +1,4 @@
+theta4 in [30.0, 33.55]: CERTIFIED INFEASIBLE; boxes 749; 0s; discard reasons {'q2-s3': 8, 't2-s3': 72, 'q3-r4': 2, 's3-r4': 152, 't4-r4': 120, 'q4-s3': 5, 'q5-r4': 2, 'p5-r4': 4, 'p4-r4': 2, 'p4-s3': 4, 'p3-s3': 4}
+theta4 in [33.55, 33.557]: CERTIFIED INFEASIBLE; boxes 471; 0s; discard reasons {'q2-s3': 8, 't2-s3': 43, 'q3-r4': 2, 's3-r4': 85, 't4-r4': 77, 'q4-s3': 5, 'q5-r4': 2, 'p5-r4': 4, 'p4-r4': 2, 'p4-s3': 4, 'p3-s3': 4}
+theta4 in [33.557, 33.5573]: not certified; boxes 101; 0s; discard reasons {'q2-s3': 2, 't2-s3': 17, 'q3-r4': 2, 's3-r4': 17}; stuck box ((33.557225, 33.5573), (59.99977111816406, 60.000457763671875), (86.44248962402344, 86.44317626953125))
+theta4 in [33.557, 33.5573]: CERTIFIED INFEASIBLE; boxes 597; stuck None

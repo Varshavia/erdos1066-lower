@@ -556,3 +556,108 @@ infeasible. Results are in `results/2e_iis_th*.json`.
   branch-and-bound over (θ4, φ, ψ, α, β) that includes the shared-neighbour options.
 
 `docs/SUMMARY.md` started (2 pages: m = 6, m = 5, open question, caveats).
+
+## 2026-12-03: sub-step 2f, certified break-region analysis for h3 zzzpzz, and a strategy for the 10 open m = 5 cases
+
+### Part 1: results (interval-certified; positions continuous, shared neighbours and s3 ~ r4 allowed)
+1. **Break lemma: certified infeasible for θ4 ∈ [30°, 33.5573°]** (`src/breakbnb.py`, `results/2f_breakbnb.log`).
+   - What must hold:
+     - s3 ~ q3, with s3 at distance > 1 from p3, p4, q2, q4 (closed neighbour lists) and ≥ 1 from t2;
+     - r4 ~ q4, with r4 at distance > 1 from p4, p5, q5, q3 and ≥ 1 from t4;
+     - |s3 − r4| ≥ 1, since the break means s3 ≠ r4.
+   - These cannot all hold. A 3-D interval B&B over (θ4, φ, ψ), with φ, ψ over the full circle, discards every box:
+     749 boxes for [30, 33.55], 471 for [33.55, 33.557], 597 for [33.557, 33.5573].
+   - Closed form: the largest possible |s3 − r4| is at the lattice spots, where |s3 − r4|² = 12 sin²(θ4/2).
+     That is < 1 iff θ4 < θ* = 2·arcsin(1/(2√3)) = 33.5573°.
+   - No deletion lemma is used. It is a sharpening of (3.6), which only gives θ4 ≥ 30° here.
+   - The same local geometry occurs in **all 10 open cases**: in each, the break turn θ_{h+1} has θ_h = θ_{h+2} = 0,
+     and all the points involved are fixed by those three turns. So θ_{h+1} ≥ θ* holds in all 10,
+     and the other positive turns sum to < 26.44°. The B&B was run only for h3 zzzpzz; for the other nine this is
+     the same configuration up to translation, but not re-run.
+2. **Feasible side: certified configurations for θ4 ∈ [33.5578°, 60°]** (`src/breakverify.py`,
+   `results/2f_breakverify.jsonl`, `2f_verify_gap.log`).
+   - Layout: s3 = q3 + ω (so s3 ~ t2) and r4 = q4 + ω²E (so r4 ~ t4).
+   - c is a common neighbour of s3 and r4 (apex of the two unit circles); a0 = s3 + u(α) and b0 = r4 + u(β),
+     with α, β fixed per θ-interval.
+   - Designated edges are exact by construction. Every other pair is proved > 1 over the whole θ-interval
+     (mpmath intervals), on intervals of width 0.0004°–2°.
+   - So s3 has t2, c, a0 outside N_A, and r4 has t4, c, b0 outside N_B: **S_A and S_B are not deletable** there.
+   - The shared neighbour is essential. Without sharing, the 2e search failed below about 43.5°.
+3. Unresolved window: (33.5573°, 33.5578°), width 0.0005°, at the threshold where |s3 − r4| → 1.
+4. **Closed for h3 zzzpzz:** θ4 < θ* (and hence the sub-case 30° ≤ θ4 < 33.5573°).
+   - This is rigorous given the case facts (which are themselves float-based where they come from the oracle,
+     but the facts used here, the closed neighbour lists and Lemma 8, are structural).
+   - **Remains:** θ4 ∈ [33.5573°, 60°). There the 2-cut core of 2d/2e is satisfiable, so h3 zzzpzz is still
+     open and needs sets that reach further out (2c: R ≥ 7).
+
+### Part 2: strategy for all 10 open cases (analysis only, no new computation)
+**What we know.**
+- (a) Strip-local forcing stalls at about 3 layers, with no forcible tight set (2a/2b).
+- (b) With the break respected, deletable sets appear only 5–8 steps out (2c).
+- (c) The break region must be modelled off-lattice. The certified lemma θ_{h+1} ≥ θ* removes its thinnest part.
+- (d) Lattice-only adversaries fail for model reasons (2d/2e).
+
+**Proposed method: CEGAR on combinatorial types with certified geometry.**
+- **Master:** a combinatorial description of the region within graph distance R of the strip.
+  - Which vertices exist; their degrees; which faces are triangles.
+  - Positions are free continuous variables, with angular intervals per neighbour.
+  - Exact lattice positions are used only where triangles force them (the exact-gap rule).
+- **Separation:** an exact ILP for a deletable S with conservative counting (free slots).
+- **Cut:** "S present ⇒ |N(S)| ≥ need", over the combinatorial variables.
+- **Realisability:** each candidate type is checked by interval B&B on positions, as in `breakbnb.py`.
+  An unrealisable type gets a no-good cut.
+- **Strengthening first** (cheap, Step 0): add θ_{h+1} ≥ θ* to the turn constraints. Seed the separation with the
+  √3-sublattice patches found in 2c, which are the expected certificates.
+- **Fallback that changes the target, not the method** (Step 0b, cheap):
+  - For any c with 6/23 < c ≤ 5/19, the expansion property |S| ≤ 5 ⇒ |N(S)| ≥ 3|S| still holds,
+    since k ≤ c/(4c − 1) < 6.
+  - So the m = 5 strip structure should still hold (Swanepoel's proof uses m only through k ≤ m;
+    **to be checked by hand, Lemma 10 included**).
+  - Meanwhile the deletion condition relaxes to |N|/|S| ≤ (1 − c)/c, up to just under 17/6 instead of 14/5.
+  - If the 10 cases close with certificates of ratio < 17/6, we get α(G) ≥ c·n with
+    c = min(5/19, min over certificates of |S|/(|S| + |N|)) > 6/23. **That would already improve on de Groot.**
+  - Caveat: the 10 forcing-based closures among the 182 must be re-checked, because tightness thresholds change.
+    The 172 closures that need no forcing stay valid, since their ratios are ≤ 14/5.
+
+**Per-case needs.** R is the graph radius from 2c at which deletable sets appear, with the break respected
+(lattice fills).
+
+| case | R needed | break analysis | expected compute (CEGAR, rough) |
+| --- | --- | --- | --- |
+| h3 zzzpzz | 7 | θ4 ≥ θ* certified; the core S_A/S_B is satisfiable above θ* | 1–2 sessions |
+| h3 zzzpzp | 7 | same lemma (shift-invariant); not re-run | 1–2 sessions |
+| h2 zzpzzz | 7 | same, at h = 2 | 1–2 sessions |
+| h2 pzpzzz | 7 | same | 1–2 sessions |
+| h3 pzzpzz | 8 | same | 2–3 sessions |
+| h2 zzpzpz | 9 | same | 2–4 sessions |
+| h2 zzpzzp | 9 | same | 2–4 sessions |
+| h2 pzpzpz | 9 | same | 2–4 sessions (no forcing at all in 2a) |
+| h2 pzpzzp | 10 | same | 3–5 sessions |
+| h3 pzzpzp | 10 | same | 3–5 sessions |
+
+Cases that differ only in a far turn (θ1 or θ6) should share most of their search. Per-case cost is not additive.
+
+**Honest estimate.**
+- Effort: about 8–15 sessions in total, plus 1 for Step 0/0b.
+- **Main risks:**
+  1. Combinatorial explosion at R ≥ 9: 2b needed up to 2 h for 30 vertices at depth 3, and R = 9 means about 200 vertices.
+  2. A genuine local counterexample (an off-lattice packing with no deletable set at any radius), in which case no
+     strip-local method works.
+  3. Realisability checks in about 10 dimensions may be slow.
+- **Probability:**
+  - The CEGAR method closes all 10 at 5/19: about 10–20%.
+  - Step 0b (some c > 6/23) closes all 10: unknown; I'd guess about 25–35%, because the relaxed ratio mainly helps
+    the large sets the stall needs.
+  - Some but not all close: likely (about 50%) for the R = 7 cases.
+- **If only some close:** no new bound follows. The result would be conditional ("α ≥ 5n/19 unless G contains a strip
+  of the remaining types"), plus computational evidence. The bound for G stays 6/23 unless Step 0b closes all of them
+  at some c > 6/23.
+
+**Steps to a rigorous result once all close.**
+1. Exact or interval certificates in place of the float oracle verdicts, for all m = 5 cases (182 + 10):
+   every "sep", "overlap" and "adj" used, every forced point, every tangency.
+2. An independent checker: separate code with exact arithmetic that reads only the certificate files
+   (sets S, N(S) with proofs, forced points, branch trees).
+3. Hand check of the strip structure for m = 5 (or for the chosen c): Swanepoel Theorem 4, Lemma 8,
+   Lemma 10, and the curvature summary in LOG 2b.
+4. Write-up: the method, the case tables, the certified break lemma θ_{h+1} ≥ θ*, and the certificate format.
