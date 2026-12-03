@@ -1,0 +1,7 @@
+m5-nb-zzzzzz {'14/5': {'status': 'closed', 'steps': 4, 'cert': 'deletion', 'check': '5*22 <= 14*8'}, '82/29': {'status': 'closed', 'steps': 4, 'cert': 'deletion', 'check': '29*22 <= 82*8'}}
+m5-nb-zzzzzp {'14/5': {'status': 'closed', 'steps': 3, 'cert': 'deletion', 'check': '5*22 <= 14*8'}, '82/29': {'status': 'closed', 'steps': 3, 'cert': 'deletion', 'check': '29*22 <= 82*8'}}
+m5-nb-pzzzzz {'14/5': {'status': 'closed', 'steps': 3, 'cert': 'deletion', 'check': '5*22 <= 14*8'}, '82/29': {'status': 'closed', 'steps': 3, 'cert': 'deletion', 'check': '29*22 <= 82*8'}}
+m5-nb-pzzzzp {'14/5': {'status': 'closed', 'steps': 5, 'cert': 'deletion', 'check': '5*22 <= 14*8'}, '82/29': {'status': 'closed', 'steps': 5, 'cert': 'deletion', 'check': '29*22 <= 82*8'}}
+m5-h1-zpzzzz {'14/5': {'status': 'closed', 'steps': 5, 'cert': 'deletion', 'check': '5*28 <= 14*10'}, '82/29': {'status': 'closed', 'steps': 5, 'cert': 'deletion', 'check': '29*28 <= 82*10'}}
+m5-h1-zpzzzp {'14/5': {'status': 'closed', 'steps': 5, 'cert': 'deletion', 'check': '5*25 <= 14*9'}, '82/29': {'status': 'closed', 'steps': 5, 'cert': 'deletion', 'check': '29*25 <= 82*9'}}
+m5-h1-ppzzzz {'14/5': {'status': 'closed', 'steps': 5, 'cert': 'deletion', 'check': '5*28 <= 14*10'}, '82/29': {'status': 'closed', 'steps': 5, 'cert': 'deletion', 'check': '29*28 <= 82*10'}}

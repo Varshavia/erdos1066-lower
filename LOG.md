@@ -661,3 +661,95 @@ Cases that differ only in a far turn (θ1 or θ6) should share most of their sea
 3. Hand check of the strip structure for m = 5 (or for the chosen c): Swanepoel Theorem 4, Lemma 8,
    Lemma 10, and the curvature summary in LOG 2b.
 4. Write-up: the method, the case tables, the certified break lemma θ_{h+1} ≥ θ*, and the certificate format.
+
+## 2026-12-03: sub-step 2g, Step 0 plus ratio measurement
+
+### 1. Break-turn bound certified for all 10 open cases (`src/step0.py`, `results/2g_step0.jsonl`)
+- For each case, the code checks that the case has exactly the local facts the lemma uses (`local_facts_ok`):
+  - θ_h = θ_{h+2} = 0 < θ_{h+1};
+  - p_h, p_{h+1}, p_{h+2} have degree 4 with lists not containing s_h, r_{h+1};
+  - q_{h−1}..q_{h+2} have neighbour lists, s_h only in q_h's and r_{h+1} only in q_{h+1}'s;
+  - t_{h−1} and t_{h+1} exist, and s_h ≠ r_{h+1}.
+  All 10 pass with no errors.
+- The interval B&B (local frame; the same computation as for h3 zzzpzz) on θ_{h+1} ∈ [30°, 33.5573°]:
+  **CERTIFIED for all 10** (1373 boxes each).
+- Added turn constraint: θ_{h+1} ≥ 0.55928·(π/3) = 33.5568° (rounded down from θ* = 33.5573°).
+
+### 2. Forcing plus branching at 5/19 (5|N| ≤ 14|S|), with the new constraint
+- **0/10 close.** The stalls are unchanged: forcing steps and vertex counts are as in 2a, with
+  "no forcible tight set" and best deletion value −1.
+- Branching (depth 2, budget 40) stops at depth 1. As in 2b, the nearest branchable sets miss by 6
+  (two counted neighbours).
+- The geometric constraint changes no verdict: the stall is combinatorial.
+
+### 3. Ratio measurement: r = min UB(N(S))/|S| over independent S (Dinkelbach, exact rationals)
+**(a) Root forced configuration** (conservative counting; valid for every completion):
+
+| case | r | set attaining it |
+| --- | --- | --- |
+| h2 pzpzpz | 17/6 = 2.8333 | |S| = 6, UB 17 |
+| h2 zzpzpz | 17/6 | |S| = 6, UB 17 |
+| h2 pzpzzp | 23/8 = 2.875 | |S| = 8, UB 23 |
+| h2 zzpzzp | 23/8 | |S| = 8, UB 23 |
+| h2 zzpzzz, h2 pzpzzz | 3 | |S| = 7, UB 21 |
+| h3 zzzpzz, pzzpzz, zzzpzp, pzzpzp | 3 | |S| = 10, UB 30 |
+
+- **r_max = 3**, so c = 1/(1 + r_max) = 1/4 < 6/23.
+- No case has r < 17/6. The best two sit exactly at 17/6, which is deletable only for c ≤ 6/23.
+- **So the forced configurations give no constant above 6/23.**
+
+**(b) Break-respected lattice fills from 2c** (`src/ratio_fill.py`, `results/2g_ratio_fill.jsonl`).
+Values are the max over valid θ samples, i.e. the adversary's choice of θ, of the min ratio:
+
+| case | R = 6 | R = 8 | R = 10 |
+| --- | --- | --- | --- |
+| h3 zzzpzz | 17/6 | 41/15 = 2.733 | 53/20 = 2.65 |
+| h3 zzzpzp | 17/6 | 41/15 | 53/20 |
+| h2 zzpzzz | 31/11 = 2.818 | 27/10 | 13/5 |
+| h2 pzpzzz | 31/11 | 62/23 = 2.696 | 44/17 = 2.588 |
+| h3 pzzpzz | 29/10 | 11/4 | 79/30 = 2.633 |
+| h2 zzpzpz | 3 | 17/6 | 71/26 = 2.731 |
+| h2 zzpzzp | 3 | 17/6 | 52/19 = 2.737 |
+| h2 pzpzpz | 3 | 23/8 | 71/26 |
+| h2 pzpzzp | 3 | 3 | 53/19 = 2.790 |
+| h3 pzzpzp | 3 | 3 | 53/19 |
+
+- r_max is 3 at R = 6 and R = 8, and 53/19 = 2.79 < 14/5 at R = 10.
+- **In lattice fills, an intermediate constant gains nothing over 5/19.** The ratio crosses 17/6 and 14/5 within
+  the same 1–2 radius steps (R = 8 to 10 for the worst cases), so a looser threshold saves at most about one ring.
+- The ratio falls steadily with R (√3-sublattice patches, tending to 2), so radius is what matters, not the threshold.
+
+### 4. Hand check: Swanepoel's Lemmas 6, 8, 10 for c with (1 − c)/c ∈ [14/5, 17/6)
+Source: Swanepoel 2002, Section 3, which fixes "an integer m ≥ 5 … and let c = m/(4m − 1)".
+- **c enters only through Lemma 1** ("Any independent subset S ⊆ G of at most k points (k ≤ m) has at least 3k
+  neighbours in G − S").
+  - Its proof: c(n − 4k + 1) + k = cn + (m − k)/(4m − 1) ≥ cn.
+  - For general c this step reads c(n − 4k + 1) + k ≥ cn ⟺ k(4c − 1) ≤ c ⟺ k ≤ c/(4c − 1).
+  - For c ∈ (6/23, 5/19], c/(4c − 1) ∈ [5, 6), so **Lemma 1 holds for k ≤ 5 = m**, and for k = 6 it can fail.
+  - This is exactly our step "|S| ≤ 5 ⇒ |N(S)| ≥ 3|S|". Equivalently, ⌊ρs⌋ + 1 = 3s for s ≤ 5 when ρ ∈ [14/5, 17/6).
+- **Lemma 6** (proof): "There are k := ⌊(i(j+1) − i(j))/2⌋ + 1 of them, with k ≤ m, and together they have at most
+  3k − 1 neighbours … together with Lemma 1 gives the required contradiction."
+  It uses m only as the arc length 2m − 3 and through Lemma 1 with k ≤ m. With m = 5 it holds for all such c.
+- **Lemma 8** (proof): "the ⌊i/2⌋ + 3 =: k points q_i, p_{i+2}, p_{i−2h−1} … have at most 3k − 1 neighbours. Since
+  k ≤ (2m − 5)/2 + 3 = m, Lemma 1 will give a contradiction." The same holds with m = 5.
+- **Lemma 10:** the proof of (5) and (6) uses only Euclidean angle sums, degree 4 of p_i, and the triangle
+  structure (pentagon, quadrilateral and isosceles-triangle angle sums). Neither c nor Lemma 1 appears.
+  Independent of c.
+- Also c-independent: Lemmas 2 and 3 (min degree uses Lemma 1 with k = 1; the cut-vertex argument uses only
+  (1)/(2)), and the curvature lemmas 4 and 5 (Lemma 5 uses c only via Lemma 6).
+- Lemma 9 ("by Lemma 1 we must have k > m") is vacuous for m = 5.
+- **Conclusion:** Theorem 4 with m = 5 (strip p0..p7, at most one break) holds for every c ∈ (6/23, 5/19],
+  and so does the general deletion lemma with ρ = (1 − c)/c. By hand reading; not machine-checked.
+
+### 5. Recheck of the 10 forcing-closed cases
+Cases: nb zzzzzz, zzzzzp, pzzzzz, pzzzzp; h1 zpzzzz, zpzzzp, ppzzzz, ppzzzp; h3 zzzppz, pzzppz.
+**Not completed (time box).** Rerunning at 14/5 and at ρ = 2833/1000 (just below 17/6) with
+`src/recheck_ratio.py` produced no output within about 12 min. A restart at 82/29 also produced none within 7 min.
+Both were stopped. The cause was not diagnosed: possibly RC2 with large weights, or the general-10 lever. The 2a run
+of these cases at 14/5 is unchanged (closed).
+- **Monotonicity argument.** For larger ρ:
+  - the non-deletability bound ⌊ρs⌋ + 1 is ≥ its 14/5 value for every s;
+  - the expansion bounds (s ≤ 5) are unchanged.
+  So every 14/5 forcing step either repeats or becomes an immediate deletion.
+- **Threshold to use:** 14/5, i.e. target 5/19. The measurement in 3(a) shows the intermediate route gains nothing,
+  since every case still has r ≥ 17/6 in the forced configurations.

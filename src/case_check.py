@@ -267,13 +267,13 @@ class Model:
         return sum(gain(sl[v][1]) for v in S) - wy * len(names)
 
     def deletion(self):
-        m = self.m
-        val, S, sl = self.solve(lambda f: (3 * m - 1) - m * f, m)
+        P, Q = dw(self.m)
+        val, S, sl = self.solve(lambda f: P - Q * f, Q)
         if val is not None and val >= 0:
             u, names = self.ub(S, sl)
-            assert m * u <= (3 * m - 1) * len(S)
+            assert Q * u <= P * len(S)
             return {"kind": "deletion", "S": S, "size": len(S), "ub": u, "named_nbrs": names,
-                    "free": {v: sl[v][1] for v in S if sl[v][1]}, "check": f"{m}*{u} <= {3 * m - 1}*{len(S)}"}
+                    "free": {v: sl[v][1] for v in S if sl[v][1]}, "check": f"{Q}*{u} <= {P}*{len(S)}"}
         return None
 
     def tight(self, need=None, block=()):
@@ -390,9 +390,18 @@ def check_case(case, limit_tight=20):
     return out
 
 
+RATIO = None  # None: the m-threshold (3m-1)/m; else (P, Q): S deletable iff Q|N(S)| <= P|S| (c = Q/(P+Q))
+
+
+def dw(m):
+    """Deletion weights (P, Q): an independent S is deletable iff Q*|N(S)| <= P*|S|."""
+    return RATIO if RATIO else (3 * m - 1, m)
+
+
 def required(m, s):
-    """Least |N(S)| of a non-deletable independent s-set: m|N| > (3m-1)s."""
-    return (3 * m - 1) * s // m + 1
+    """Least |N(S)| of a non-deletable independent s-set: Q|N| > P s."""
+    P, Q = dw(m)
+    return P * s // Q + 1
 
 
 def tight_large(M, need, general):
@@ -433,7 +442,8 @@ def propagate(M, general=0, max_steps=30):
                 T, sl, size = tight_large(M, need, general)
                 val, kind = (0, f"tight-large (s={size})") if T else (val, kind)
             if val is None or val < 0:
-                dv, _, _ = M.solve(lambda f: (3 * M.m - 1) - M.m * f, M.m)
+                P, Q = dw(M.m)
+                dv, _, _ = M.solve(lambda f: P - Q * f, Q)
                 return "open", steps, (f"no forcible tight set (best expansion value {val}, "
                                        f"best deletion value {dv})")
             u, _ = M.ub(T, sl)
@@ -454,12 +464,13 @@ def branch_candidates(M, levels, limit=5):
     makes S deletable) and v in S branchable: free(v) > 0 and every gap of v full in branch (B)
     (|named(v)| + free(v) = gapcap(v), with an exact gap to position). Found by MaxSAT with the
     hard constraint that S contains a branchable vertex not yet used."""
-    m, out, used = M.m, [], set()
+    out, used = [], set()
+    P, Q = dw(M.m)
     need = forcible(M)
     while len(out) < limit:
         ok = lambda v, s: v != PM1 and v not in used and s[1] > 0 and need(v, s)
-        val, S, sl = M.solve(lambda f: (3 * m - 1) - m * f, m, need=ok)
-        if val is None or val <= -m * levels:
+        val, S, sl = M.solve(lambda f: P - Q * f, Q, need=ok)
+        if val is None or val <= -Q * levels:
             break
         u, _ = M.ub(S, sl)
         vs = [v for v in S if ok(v, sl[v])]
@@ -503,10 +514,11 @@ def branch_tree(M, depth, max_depth, general, budget):
         # (A) deg(v) <= nb_v - 1: one counted free slot of v is empty
         MA = copy.deepcopy(M)
         MA.degcap[v] = nb_v - 1
-        if M.m * (u - 1) <= (3 * M.m - 1) * len(S):
+        P, Q = dw(M.m)
+        if Q * (u - 1) <= P * len(S):
             childA = {"depth": depth + 1, "status": "closed", "steps": [],
                       "certificate": {"kind": "deletion (branch A)", "S": S, "size": len(S), "ub": u - 1,
-                                      "check": f"{M.m}*{u - 1} <= {3 * M.m - 1}*{len(S)}"}}
+                                      "check": f"{Q}*{u - 1} <= {P}*{len(S)}"}}
         else:
             childA = branch_tree(MA, depth + 1, max_depth, general, budget)
         childA["fact"] = f"(A) deg({v}) <= {nb_v - 1}: at least one of its {sl[v][1]} counted free slots is empty"

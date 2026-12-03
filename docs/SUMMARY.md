@@ -65,6 +65,17 @@ m = 5, i.e. α(G) ≥ (5/19)n, with the same method. The details and dated entri
   - For θ4 ∈ [33.5578°, 60°] there are certified configurations, with one neighbour shared by s3 and r4, that
     defeat the two deletion sets at the break. So h3 `zzzpzz` remains open for θ4 ≥ θ*.
 
+## Step 0 and ratio measurement (2g)
+- **Break bound:** θ_{h+1} ≥ θ* is certified for all 10 open cases (interval B&B after checking each case's local
+  facts) and added to their turn constraints. Forcing plus branching at 5/19 still stalls in all 10;
+  nothing changed.
+- **Ratios:** min |N(S)|/|S| in the forced configurations is 17/6 (2 cases), 23/8 (2) and 3 (6), so r_max = 3.
+  This gives no constant above 6/23: even the best cases sit exactly at de Groot's 17/6.
+- **Lattice fills:** r_max is 3 at R = 6 and 8, and 53/19 < 14/5 at R = 10. Radius matters, not the threshold.
+  The intermediate-constant route gains essentially nothing over 5/19.
+- **Hand check:** Swanepoel's Lemmas 6, 8, 10 hold for every c ∈ (6/23, 5/19] with m := 5. c enters only via
+  Lemma 1, through k ≤ c/(4c − 1); Lemma 10 is pure Euclidean geometry.
+
 ## Strategy (2f, see LOG for details)
 - **Step 0:** add θ_{h+1} ≥ θ* to the turn constraints and rerun forcing (cheap).
 - **Step 0b, an intermediate constant:**

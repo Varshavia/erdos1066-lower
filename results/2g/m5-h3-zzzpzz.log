@@ -1,0 +1,2 @@
+m5-h3-zzzpzz phase1 open 3 {'certified': True, 'boxes': 1373, 'range_deg': [30.0, 33.5573]} [] 5.4 s
+m5-h3-zzzpzz phase2 open {'depth': 1, 'path': ['f1:A'], 'stall': 'no forcible tight set (best expansion value -1, best deletion value -1)'} 96.0 s
