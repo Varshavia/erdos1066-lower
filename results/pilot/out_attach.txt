@@ -1,0 +1,25 @@
+24 attachment points (contacts: [2])
+attach #  0 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  1 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  2 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  3 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  4 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  5 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  6 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  7 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  8 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  9 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 10 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 11 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 12 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 13 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 14 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=88 ratio=0.3333 gap=0.0269
+attach # 15 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=88 ratio=0.3333 gap=0.0269
+attach # 16 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 17 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 18 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 19 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=88 ratio=0.3333 gap=0.0269
+attach # 20 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=88 ratio=0.3333 gap=0.0269
+attach # 21 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 22 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=88 ratio=0.3333 gap=0.0269
+attach # 23 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=88 ratio=0.3333 gap=0.0269

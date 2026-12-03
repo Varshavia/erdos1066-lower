@@ -1,0 +1,278 @@
+24 attachment points (contacts: [2])
+attach #  0 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  1 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  2 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  3 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  4 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  5 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  6 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  7 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  8 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach #  9 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 10 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 11 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 12 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 13 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 14 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=88 ratio=0.3333 gap=0.0269
+attach # 15 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=88 ratio=0.3333 gap=0.0269
+attach # 16 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 17 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 18 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 19 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=88 ratio=0.3333 gap=0.0269
+attach # 20 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=88 ratio=0.3333 gap=0.0269
+attach # 21 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=89 ratio=0.3371 gap=0.0269
+attach # 22 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=88 ratio=0.3333 gap=0.0269
+attach # 23 contacts=2: per period alpha 11 / 33 = 0.3333; whole n=264 alpha=88 ratio=0.3333 gap=0.0269
+pairs among the 24 best singles
+attach2 (5.369,-1.539) (5.369,-0.539): per period alpha 11 / 34 = 0.3235; whole n=272 alpha=89 ratio=0.3272 gap=0.0269
+attach2 (5.369,-1.539) (7.967,-1.039): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-1.539) (8.049,-1.221): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-1.539) (8.093,-0.409): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-1.539) (8.374,-1.275): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-1.539) (8.601,-3.862): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-1.539) (8.862,-3.880): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-1.539) (7.868,2.308): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-1.539) (8.726,-0.183): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-1.539) (8.830,2.450): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-1.539) (10.450,1.837): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-1.539) (8.785,-0.206): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-1.539) (11.020,1.284): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-1.539) (8.791,-0.236): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-1.539) (8.466,-1.182): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-1.539) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-1.539) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-1.539) (11.001,-2.188): invalid (points ('x', 0, 1) ('x', 1, 0) at distance 0.7189286556829787)
+attach2 (5.369,-1.539) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-1.539) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-1.539) (11.526,-2.608): invalid (points ('x', 0, 1) ('x', 1, 0) at distance 0.08357124923310932)
+attach2 (5.369,-1.539) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-1.539) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-0.539) (7.967,-1.039): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-0.539) (8.049,-1.221): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-0.539) (8.093,-0.409): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-0.539) (8.374,-1.275): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-0.539) (8.601,-3.862): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-0.539) (8.862,-3.880): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-0.539) (7.868,2.308): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-0.539) (8.726,-0.183): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-0.539) (8.830,2.450): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-0.539) (10.450,1.837): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-0.539) (8.785,-0.206): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-0.539) (11.020,1.284): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-0.539) (8.791,-0.236): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-0.539) (8.466,-1.182): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-0.539) (11.086,-1.552): invalid (points ('x', 0, 1) ('x', 1, 0) at distance 0.5191382597314209)
+attach2 (5.369,-0.539) (11.222,-1.407): invalid (points ('x', 0, 1) ('x', 1, 0) at distance 0.4188854603338174)
+attach2 (5.369,-0.539) (11.001,-2.188): invalid (points ('x', 0, 1) ('x', 1, 0) at distance 0.8584589817751114)
+attach2 (5.369,-0.539) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-0.539) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-0.539) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (5.369,-0.539) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (5.369,-0.539) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (7.967,-1.039) (8.601,-3.862): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.967,-1.039) (8.862,-3.880): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.967,-1.039) (7.868,2.308): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.967,-1.039) (8.726,-0.183): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.967,-1.039) (8.830,2.450): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.967,-1.039) (10.450,1.837): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.967,-1.039) (8.785,-0.206): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.967,-1.039) (11.020,1.284): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.967,-1.039) (8.791,-0.236): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (7.967,-1.039) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.967,-1.039) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.967,-1.039) (11.001,-2.188): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.967,-1.039) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (7.967,-1.039) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (7.967,-1.039) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.967,-1.039) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (7.967,-1.039) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.049,-1.221) (8.601,-3.862): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.049,-1.221) (8.862,-3.880): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.049,-1.221) (7.868,2.308): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.049,-1.221) (8.726,-0.183): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.049,-1.221) (8.830,2.450): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.049,-1.221) (10.450,1.837): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.049,-1.221) (8.785,-0.206): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.049,-1.221) (11.020,1.284): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.049,-1.221) (8.791,-0.236): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.049,-1.221) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.049,-1.221) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.049,-1.221) (11.001,-2.188): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.049,-1.221) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.049,-1.221) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.049,-1.221) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.049,-1.221) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.049,-1.221) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.093,-0.409) (8.601,-3.862): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.093,-0.409) (8.862,-3.880): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.093,-0.409) (7.868,2.308): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.093,-0.409) (8.830,2.450): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.093,-0.409) (10.450,1.837): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.093,-0.409) (11.020,1.284): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.093,-0.409) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.093,-0.409) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.093,-0.409) (11.001,-2.188): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.093,-0.409) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.093,-0.409) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.093,-0.409) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.093,-0.409) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.093,-0.409) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.374,-1.275) (8.601,-3.862): per period alpha 11.5 / 34 = 0.3382; whole n=272 alpha=93 ratio=0.3419 gap=0.0269
+attach2 (8.374,-1.275) (8.862,-3.880): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.374,-1.275) (7.868,2.308): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.374,-1.275) (8.726,-0.183): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.374,-1.275) (8.830,2.450): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.374,-1.275) (10.450,1.837): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.374,-1.275) (8.785,-0.206): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.374,-1.275) (11.020,1.284): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.374,-1.275) (8.791,-0.236): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.374,-1.275) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.374,-1.275) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.374,-1.275) (11.001,-2.188): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.374,-1.275) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.374,-1.275) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.374,-1.275) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.374,-1.275) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.374,-1.275) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.601,-3.862) (7.868,2.308): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.601,-3.862) (8.726,-0.183): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.601,-3.862) (8.830,2.450): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.601,-3.862) (10.450,1.837): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.601,-3.862) (8.785,-0.206): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.601,-3.862) (11.020,1.284): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.601,-3.862) (8.791,-0.236): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.601,-3.862) (8.466,-1.182): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.601,-3.862) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.601,-3.862) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.601,-3.862) (11.001,-2.188): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.601,-3.862) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.601,-3.862) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.601,-3.862) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.601,-3.862) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.601,-3.862) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.862,-3.880) (7.868,2.308): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.862,-3.880) (8.726,-0.183): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.862,-3.880) (8.830,2.450): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.862,-3.880) (10.450,1.837): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.862,-3.880) (8.785,-0.206): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.862,-3.880) (11.020,1.284): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.862,-3.880) (8.791,-0.236): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.862,-3.880) (8.466,-1.182): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.862,-3.880) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.862,-3.880) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.862,-3.880) (11.001,-2.188): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.862,-3.880) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.862,-3.880) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.862,-3.880) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.862,-3.880) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.862,-3.880) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (7.868,2.308) (8.726,-0.183): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (7.868,2.308) (10.450,1.837): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.868,2.308) (8.785,-0.206): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.868,2.308) (11.020,1.284): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.868,2.308) (8.791,-0.236): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (7.868,2.308) (8.466,-1.182): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (7.868,2.308) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.868,2.308) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.868,2.308) (11.001,-2.188): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.868,2.308) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (7.868,2.308) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (7.868,2.308) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (7.868,2.308) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (7.868,2.308) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.726,-0.183) (8.830,2.450): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.726,-0.183) (10.450,1.837): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.726,-0.183) (11.020,1.284): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.726,-0.183) (8.466,-1.182): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.726,-0.183) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.726,-0.183) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.726,-0.183) (11.001,-2.188): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.726,-0.183) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.726,-0.183) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.726,-0.183) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.726,-0.183) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.726,-0.183) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.830,2.450) (10.450,1.837): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.830,2.450) (8.785,-0.206): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.830,2.450) (11.020,1.284): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.830,2.450) (8.791,-0.236): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.830,2.450) (8.466,-1.182): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.830,2.450) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.830,2.450) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.830,2.450) (11.001,-2.188): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.830,2.450) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.830,2.450) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.830,2.450) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.830,2.450) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.830,2.450) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (10.450,1.837) (8.785,-0.206): per period alpha 11.5 / 34 = 0.3382; whole n=272 alpha=93 ratio=0.3419 gap=0.0269
+attach2 (10.450,1.837) (8.791,-0.236): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (10.450,1.837) (8.466,-1.182): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (10.450,1.837) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (10.450,1.837) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (10.450,1.837) (11.001,-2.188): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (10.450,1.837) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (10.450,1.837) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (10.450,1.837) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (10.450,1.837) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (10.450,1.837) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.785,-0.206) (11.020,1.284): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.785,-0.206) (8.466,-1.182): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.785,-0.206) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.785,-0.206) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.785,-0.206) (11.001,-2.188): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.785,-0.206) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.785,-0.206) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.785,-0.206) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (8.785,-0.206) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.785,-0.206) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.020,1.284) (8.791,-0.236): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.020,1.284) (8.466,-1.182): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.020,1.284) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (11.020,1.284) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (11.020,1.284) (11.001,-2.188): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (11.020,1.284) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.020,1.284) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.020,1.284) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (11.020,1.284) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.020,1.284) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.791,-0.236) (8.466,-1.182): per period alpha 11 / 34 = 0.3235; whole n=272 alpha=88 ratio=0.3235 gap=0.0269
+attach2 (8.791,-0.236) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.791,-0.236) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.791,-0.236) (11.001,-2.188): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.791,-0.236) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.791,-0.236) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.791,-0.236) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.791,-0.236) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.791,-0.236) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.466,-1.182) (11.086,-1.552): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.466,-1.182) (11.222,-1.407): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.466,-1.182) (11.001,-2.188): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.466,-1.182) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.466,-1.182) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.466,-1.182) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.466,-1.182) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (8.466,-1.182) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.086,-1.552) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.086,-1.552) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.086,-1.552) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (11.086,-1.552) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.086,-1.552) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.222,-1.407) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.222,-1.407) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.222,-1.407) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=97 ratio=0.3566 gap=0.0269
+attach2 (11.222,-1.407) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.222,-1.407) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.001,-2.188) (12.601,0.913): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.001,-2.188) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.001,-2.188) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.001,-2.188) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (12.601,0.913) (9.907,-4.686): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (12.601,0.913) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (12.601,0.913) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (12.601,0.913) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (9.907,-4.686) (11.526,-2.608): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (9.907,-4.686) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.526,-2.608) (10.771,-5.132): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (11.526,-2.608) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269
+attach2 (10.771,-5.132) (12.502,-5.078): per period alpha 12 / 34 = 0.3529; whole n=272 alpha=96 ratio=0.3529 gap=0.0269

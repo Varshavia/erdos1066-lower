@@ -1,0 +1,48 @@
+delete phase=0 i= 0: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i= 1: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i= 2: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i= 3: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i= 4: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i= 5: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i= 6: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i= 7: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i= 8: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i= 9: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i=10: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i=11: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i=12: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i=13: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i=14: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=0 i=15: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=1 i= 0: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=80 ratio=0.3226 gap=0.0269
+delete phase=1 i= 1: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=1 i= 2: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=1 i= 3: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=80 ratio=0.3226 gap=0.0269
+delete phase=1 i= 4: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=1 i= 5: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=1 i= 6: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=80 ratio=0.3226 gap=0.0269
+delete phase=1 i= 7: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=1 i= 8: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=1 i= 9: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=80 ratio=0.3226 gap=0.0269
+delete phase=1 i=10: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=1 i=11: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=1 i=12: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=80 ratio=0.3226 gap=0.0269
+delete phase=1 i=13: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=1 i=14: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=81 ratio=0.3266 gap=0.0269
+delete phase=1 i=15: per period alpha 10 / 31 = 0.3226; whole n=248 alpha=80 ratio=0.3226 gap=0.0269
+delete phase=both i= 0: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=80 ratio=0.3333 gap=0.0269
+delete phase=both i= 1: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=81 ratio=0.3375 gap=0.0276
+delete phase=both i= 2: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=81 ratio=0.3375 gap=0.0269
+delete phase=both i= 3: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=80 ratio=0.3333 gap=0.0269
+delete phase=both i= 4: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=81 ratio=0.3375 gap=0.0269
+delete phase=both i= 5: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=81 ratio=0.3375 gap=0.0269
+delete phase=both i= 6: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=80 ratio=0.3333 gap=0.0269
+delete phase=both i= 7: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=81 ratio=0.3375 gap=0.0269
+delete phase=both i= 8: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=81 ratio=0.3375 gap=0.0269
+delete phase=both i= 9: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=80 ratio=0.3333 gap=0.0269
+delete phase=both i=10: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=81 ratio=0.3375 gap=0.0269
+delete phase=both i=11: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=81 ratio=0.3375 gap=0.0269
+delete phase=both i=12: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=80 ratio=0.3333 gap=0.0269
+delete phase=both i=13: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=81 ratio=0.3375 gap=0.0269
+delete phase=both i=14: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=81 ratio=0.3375 gap=0.1112
+delete phase=both i=15: per period alpha 10 / 30 = 0.3333; whole n=240 alpha=80 ratio=0.3333 gap=0.0269
