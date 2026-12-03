@@ -30,6 +30,7 @@ Usage: python case_check.py check|force [type ...] [--limit N]
 
 from __future__ import annotations
 
+import copy
 import json
 import sys
 import time
@@ -78,6 +79,7 @@ class Model:
         self.skipkeys = set()
         self.tangent_pairs = []
         self.maybe = []
+        self.degcap = {}  # branch (A) facts: deg(v) <= degcap[v]
         self.relaxed = relaxed
         self.overlap = None
         self._dir = {}
@@ -183,12 +185,17 @@ class Model:
                 gapcap = sum(c for c, _ in g)
                 exact = [X for c, xs in g if xs for X in xs if key(X) not in self.skipkeys]
                 free = min(free, gapcap - len(self.named(v)))
+        if v in self.degcap:
+            free = min(free, self.degcap[v] - len(self.known(v)) - len(self.named(v)))
         return nb, max(free, 0), gapcap, exact
 
     # ------------------------------------------------------------ consistency
     def contradiction(self):
         if self.overlap:
             return self.overlap
+        for v, d in self.degcap.items():
+            if len(self.known(v)) + len(self.named(v)) > d:
+                return f"{v} has more than {d} neighbours (branch A cap)"
         for v in self.pos:
             kn = self.known(v)
             if v in self.lst and any(y not in self.lst[v] for y in kn):
@@ -399,28 +406,26 @@ def tight_large(M, need, general):
     return None, None, None
 
 
-def force_case(case, max_steps=30, ret_model=False, use_cons=True, general=0, relaxed=True):
-    M = Model(case, geometry=True, use_cons=use_cons, relaxed=relaxed)
-    out = {"id": case["id"], "turns": case["turns"], "h": case["h"], "steps": []}
+def propagate(M, general=0, max_steps=30):
+    """Forcing loop on M (mutated). Returns (status, steps, info): status 'closed' (info = certificate)
+    or 'open' (info = stall reason)."""
+    steps = []
     for step in range(max_steps + 1):
         c = M.contradiction()
         if c:
-            out.update(status="closed", certificate={"kind": "contradiction", "reason": c})
-            break
+            return "closed", steps, {"kind": "contradiction", "reason": c}
         d = M.deletion()
         if d:
-            out.update(status="closed", certificate=d)
-            break
+            return "closed", steps, d
         if step == max_steps:
-            out.update(status="open", reason="step cap")
-            break
+            return "open", steps, "step cap"
         # unconditional saturation (exact lists whose named neighbours fill every gap)
         need = forcible(M)
         sat = [v for v in M.candidates() if v in M.lst and need(v, M.slots(v))
                and M.slots(v)[1] == 0 and len(M.named(v)) == M.slots(v)[2]]
         if sat:
             c = M.saturate(sat)
-            out["steps"].append({"kind": "degree", "vertices": sat, "forced": M.log})
+            steps.append({"kind": "degree", "vertices": sat, "forced": M.log})
         else:
             val, T, sl = M.tight(need=need)
             kind = "tight"
@@ -429,21 +434,131 @@ def force_case(case, max_steps=30, ret_model=False, use_cons=True, general=0, re
                 val, kind = (0, f"tight-large (s={size})") if T else (val, kind)
             if val is None or val < 0:
                 dv, _, _ = M.solve(lambda f: (3 * M.m - 1) - M.m * f, M.m)
-                out.update(status="open", reason=f"no forcible tight set (best expansion value {val}, "
-                                                  f"best deletion value {dv})")
-                break
+                return "open", steps, (f"no forcible tight set (best expansion value {val}, "
+                                       f"best deletion value {dv})")
             u, _ = M.ub(T, sl)
             nskip = len(M.skipped)
             c = M.saturate([v for v in T if need(v, sl[v])])
-            out["steps"].append({"kind": kind, "T": T, "ub": u, "forced": M.log})
+            steps.append({"kind": kind, "T": T, "ub": u, "forced": M.log})
         if c:
-            out.update(status="closed", certificate={"kind": "contradiction", "reason": c})
-            break
-        if not out["steps"][-1]["forced"]:
-            if out["steps"][-1]["kind"] != "degree" and len(M.skipped) > nskip:
+            return "closed", steps, {"kind": "contradiction", "reason": c}
+        if not steps[-1]["forced"]:
+            if steps[-1]["kind"] != "degree" and len(M.skipped) > nskip:
                 continue  # every point of this set was skipped; skipkeys steer the search elsewhere
-            out.update(status="open", reason="forcing added nothing")
+            return "open", steps, "forcing added nothing"
+    return "open", steps, "step cap"
+
+
+def branch_candidates(M, levels, limit=5):
+    """Pairs (v, S): S independent with -m < (3m-1)|S| - m*UB(N(S)) < 0 (one fewer counted neighbour
+    makes S deletable) and v in S branchable: free(v) > 0 and every gap of v full in branch (B)
+    (|named(v)| + free(v) = gapcap(v), with an exact gap to position). Found by MaxSAT with the
+    hard constraint that S contains a branchable vertex not yet used."""
+    m, out, used = M.m, [], set()
+    need = forcible(M)
+    while len(out) < limit:
+        ok = lambda v, s: v != PM1 and v not in used and s[1] > 0 and need(v, s)
+        val, S, sl = M.solve(lambda f: (3 * m - 1) - m * f, m, need=ok)
+        if val is None or val <= -m * levels:
             break
+        u, _ = M.ub(S, sl)
+        vs = [v for v in S if ok(v, sl[v])]
+        for v in vs:
+            out.append((v, S, u, val, sl))
+            used.add(v)
+    return out
+
+
+def branch_tree(M, depth, max_depth, general, budget):
+    """Propagate; if open, split on a vertex v of an independent set S that misses deletability by
+    less than (levels left) * m, i.e. by fewer counted neighbours than branching levels left:
+      (A) deg(v) <= nb(v) - 1, i.e. at least one of v's counted free slots is empty. Then
+          |N(S)| <= UB(S) - 1. If that makes S deletable the branch closes at once, otherwise the
+          fact is kept as a degree cap (Model.degcap) and the branch is propagated and split again;
+      (B) deg(v) = nb(v): all of v's counted free slots are filled.
+    nb(v) = sure + named + free(v) is an upper bound on deg(v), so (A) and (B) are exhaustive.
+    v is chosen with |named(v)| + free(v) = gapcap(v), so in (B) every angular gap of v is full.
+    In (B) a position is forced ONLY in an exact gap: both bounding neighbours are sure neighbours
+    whose unit vectors lie in one class c, so the gap angle is exactly 60k degrees for every
+    admissible turn vector, and its k-1 further neighbours (pairwise at least 60 degrees apart)
+    must sit at v + w^(a1+j) E_c, j = 1..k-1, a single exact point each. Slots in other gaps
+    are not positioned (they stay free unknowns). A node closes iff both children close.
+    Depth (number of splits on a path) is at most max_depth."""
+    budget[0] -= 1
+    status, steps, info = propagate(M, general)
+    node = {"depth": depth, "steps": steps, "n_vertices": len(M.pos),
+            "maybe_adjacent": list(M.maybe), "skipped": list(M.skipped), "tangent_pairs": list(M.tangent_pairs)}
+    if status == "closed":
+        node.update(status="closed", certificate=info)
+        return node
+    node.update(status="open", stall=info, deepest={"depth": depth, "path": [], "stall": info})
+    if depth >= max_depth or budget[0] <= 0:
+        return node
+    cands = branch_candidates(M, max_depth - depth)
+    node["candidates"] = [{"v": v, "S": S, "ub": u, "value": val} for v, S, u, val, _ in cands]
+    tried = []
+    for v, S, u, val, sl in cands:
+        tried.append(v)
+        nb_v = len(M.known(v)) + len(M.named(v)) + sl[v][1]  # counted neighbours of v
+        # (A) deg(v) <= nb_v - 1: one counted free slot of v is empty
+        MA = copy.deepcopy(M)
+        MA.degcap[v] = nb_v - 1
+        if M.m * (u - 1) <= (3 * M.m - 1) * len(S):
+            childA = {"depth": depth + 1, "status": "closed", "steps": [],
+                      "certificate": {"kind": "deletion (branch A)", "S": S, "size": len(S), "ub": u - 1,
+                                      "check": f"{M.m}*{u - 1} <= {3 * M.m - 1}*{len(S)}"}}
+        else:
+            childA = branch_tree(MA, depth + 1, max_depth, general, budget)
+        childA["fact"] = f"(A) deg({v}) <= {nb_v - 1}: at least one of its {sl[v][1]} counted free slots is empty"
+        if childA["status"] == "closed":
+            # (B) all counted free slots of v filled: every gap of v is full, exact gaps positioned
+            MB = copy.deepcopy(M)
+            c = MB.saturate([v])
+            if c:
+                childB = {"depth": depth + 1, "status": "closed", "steps": [{"kind": "branch B", "forced": MB.log}],
+                          "certificate": {"kind": "contradiction", "reason": c}}
+            elif not MB.log:
+                childB = {"depth": depth + 1, "status": "open", "steps": [], "stall": "(B) placed nothing"}
+            else:
+                forcedB = MB.log
+                childB = branch_tree(MB, depth + 1, max_depth, general, budget)
+                childB["steps"] = [{"kind": "branch B", "vertex": v, "forced": forcedB}] + childB["steps"]
+            childB["fact"] = f"(B) deg({v}) = {nb_v}: all {sl[v][1]} counted free slots filled"
+        else:
+            childB = None
+        if childA["status"] == "closed" and childB and childB["status"] == "closed":
+            node.update(status="closed", branch={"v": v, "S": S, "ub": u, "value": val, "A": childA, "B": childB})
+            node.pop("deepest", None)
+            return node
+        for side, ch in (("A", childA), ("B", childB)):
+            if ch is None or ch["status"] == "closed":
+                continue
+            d = ch.get("deepest", {"depth": depth + 1, "path": [], "stall": ch.get("stall")})
+            if d["depth"] > node["deepest"]["depth"]:
+                node["deepest"] = {"depth": d["depth"], "path": [f"{v}:{side}"] + d["path"], "stall": d["stall"]}
+        if budget[0] <= 0:
+            break
+    node["tried"] = tried
+    return node
+
+
+def force_case(case, max_steps=30, ret_model=False, use_cons=True, general=0, relaxed=True, branch=0,
+               budget=150):
+    M = Model(case, geometry=True, use_cons=use_cons, relaxed=relaxed)
+    out = {"id": case["id"], "turns": case["turns"], "h": case["h"]}
+    if branch:
+        tree = branch_tree(M, 0, branch, general, [budget])
+        out.update(status=tree["status"], tree=tree, steps=tree["steps"], n_steps=len(tree["steps"]),
+                   n_vertices=tree["n_vertices"], maybe_adjacent=tree["maybe_adjacent"],
+                   skipped_forced_points=tree["skipped"], reason=tree.get("stall"),
+                   branched="branch" in tree)
+        return (out, M) if ret_model else out
+    status, steps, info = propagate(M, general, max_steps)
+    out["steps"] = steps
+    if status == "closed":
+        out.update(status="closed", certificate=info)
+    else:
+        out.update(status="open", reason=info)
     out["n_vertices"] = len(M.pos)
     out["n_steps"] = len(out["steps"])
     # identification of forced points with unknown names assumes every relation is decided

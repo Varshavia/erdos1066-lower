@@ -51,6 +51,7 @@ def main():
     m, mode, stem = int(sys.argv[1]), sys.argv[2], sys.argv[3]
     args = sys.argv[4:]
     general = int(args[args.index("--general") + 1]) if "--general" in args else 0
+    branch = int(args[args.index("--branch") + 1]) if "--branch" in args else 0
     if "--tangent" in args:
         geom.TANGENT = tangent.prove
     idx = json.loads((ROOT / "cases" / f"m{m}" / "index.json").read_text())
@@ -69,14 +70,16 @@ def main():
                 if mode == "check":
                     res = check_case(case)
                 else:
-                    res, M = force_case(case, ret_model=True, general=general)
+                    res, M = force_case(case, ret_model=True, general=general, branch=branch)
                     if res["status"] != "closed":
                         pics.append((t, case["turns"].count("p"), case["id"], res, picture(case, M)))
                 res["type"] = t
                 f.write(json.dumps(res, separators=(",", ":")) + "\n")
                 f.flush()
                 key = res["status"] + ("" if mode == "check" or res["status"] != "closed"
+                                       else " (branched)" if res.get("branched")
                                        else " (forced)" if res["n_steps"] else " (no forcing)")
+                print("  ", case["id"], key, flush=True)
                 cnt[key] = cnt.get(key, 0) + 1
             summary[t] = cnt
             print(t, cnt, f"{time.time() - t0:.0f}s", flush=True)

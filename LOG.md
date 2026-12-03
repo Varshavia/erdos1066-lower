@@ -230,3 +230,112 @@ Open questions:
 - Forcing only places points in exact gaps (one class). The stalls suggest a branching rule:
   for a vertex v of a near-deletable set, either v has fewer further neighbours than counted (the
   deletion count drops) or all its slots are filled (positions forced in exact gaps).
+
+## 2026-12-03: sub-step 2b (branching on m = 5) and the m = 5 strip assumption
+
+### Correction to the 2a entry
+"Best deletion value −1" in the 2a stalls is the trivial set {p0} (deg 3: 14·1 − 5·3 = −1).
+It is not a near-deletable set with free slots. The nearest sets that contain a vertex with free slots
+(all of them in exact gaps) have value −6: they need two fewer counted neighbours, not one.
+So a single (A)/(B) split cannot close them.
+
+### B. Strip assumption for m = 5: settled by Swanepoel's Theorem 4
+Source: Swanepoel, "Independence numbers of planar contact graphs", DCG 28 (2002) 649-670
+(`Proof_Files/Sw02.pdf` in Tomodovodoo/Erdosproblems). Section 3 fixes "an integer m ≥ 5" and c = m/(4m−1).
+- Theorem 4 (end of Section 3, quoted from the text): "Let m ≥ 5 and let G be a minimum distance
+  graph G on n points in a nonrectilinear normed plane with an arbitrary Brass measure. If G is a
+  smallest counterexample to α(G) ≥ (m/(4m − 1))n, then G is planar two-connected and there is a
+  consecutive sequence p0, p1, ..., p_{2m−3} of vertices on the boundary polygon such that
+  1. the total turn θ1 + ··· + θ_{2m−3} < π/3,
+  2. deg(p0) = 3 and deg(pi) = 4 (i = 1, ..., 2m − 3),
+  3. pi and pi+1 have a unique common neighbour qi (i = 0, ..., 2m − 4),
+  4. each qi (i = 2, ..., 2m−5) has exactly two neighbours not in {qi−1, qi+1, pi, pi+1}, [ri, si]
+  5. if si = ri+1 for each i = a, a+1, a+2 for some a ≥ 1, then a ≥ 2m − 10."
+- The Euclidean angle is a Brass measure (Section 4 uses it), so for m = 5 this gives exactly our
+  strip p0..p7: deg p0 = 3, deg p1..p7 = 4, triangular edges, θ1 + … + θ7 < π/3. Nothing needs to be redone.
+- Also used by the model, with their m = 5 status:
+  - Anchoring of p_{−1}: paragraph after the proof of Lemma 5 ("either deg(p−1) = 3, or deg(p−1) = 4 and
+    p−1p0 a triangle edge"). General m.
+  - q-layer: Lemma 8 states i = 1, ..., 2m−5 (1..5 for m = 5); its set has k ≤ (2m−5)/2 + 3 ≤ m.
+    Theorem 4 item 4 says i = 2..2m−5. The model uses Lemma 8's range, which its proof covers.
+  - One break: Lemma 10 (Euclidean, general m): s_i = r_{i+1} for all i = 1..2m−6 except at most one,
+    with (5) = de Groot's (3.6). For m = 5: h ∈ {1..4} ✓.
+  - Item 5 is vacuous for m = 5 (a ≥ 0). That is why de Groot's Lemma 3.6 (h ≤ 3) has no m = 5 analogue.
+  - Deletion lemma for sets of any size (de Groot's Lemma 2.1): the proof of Swanepoel's Lemma 1 with |S| = k
+    arbitrary gives α(G) ≥ c(n − |S| − |N(S)|) + |S| ≥ cn whenever m|N(S)| ≤ (3m−1)|S|. General m.
+- m enters the strip construction only through the anchored-run length 2m − 3 (Lemma 6: k = ⌊D/2⌋ + 1 ≤ m).
+
+### Curvature argument in plain math (to check by hand; m ≥ 5, c = m/(4m−1))
+G = smallest counterexample, n points, minimum distance 1, edges = unit pairs.
+0. Deletion: no independent S ≠ ∅ with m|N(S)| ≤ (3m−1)|S|, since otherwise
+   α(G) ≥ α(G − S − N(S)) + |S| ≥ c(n − |S| − |N(S)|) + |S| ≥ cn. In particular
+   |S| ≤ m ⇒ |N(S)| ≥ 3|S|, and min degree ≥ 3.
+1. G is planar (crossing unit segments would give two points closer than 1). Max degree is 6
+   (neighbours of a vertex are ≥ 60° apart). G is 2-connected (cut-vertex splitting + minimality). So the
+   outer boundary is a simple cycle v_0..v_{t−1}, counterclockwise. Let φ_i be the interior angle and θ_i = φ_i − π.
+2. Local angle facts: (a) a boundary vertex of degree j has φ ≥ (j − 1)·60°. So degree-4 vertices have
+   θ ≥ 0. (b) Quadrilateral lemma (Swanepoel Prop. 4.3 / de Groot 2.4): if abcd is a simple quadrilateral with
+   |ab| = |bc| = |cd| = 1 and the other three distances ≥ 1, then ∠b + ∠c ≥ π. Hence a nontriangular
+   boundary edge (endpoints without a common neighbour) adds ≥ 60° beyond (a) on its two inner gaps.
+3. Angle sum: (t − 2)π = Σφ_i ≥ (π/3)(2d3 + 3d4 + 4d5 + 5d6 + b + B). Here d_j = number of boundary vertices of degree j,
+   b = number of nontriangular boundary edges, and B = number of vertex-disjoint "concave" runs (degree-4 runs with
+   total turn ≥ π/3, each adding another 60°). With t = Σ d_j this is
+       d3 ≥ d5 + 2d6 + b + B + 6.                                                    (*)
+4. Runs: an anchored run is a maximal block of consecutive degree-4 boundary vertices, all edges triangular,
+   next to a degree-3 vertex (anchor). Defects: N = b + d5 + d6. In each interval between consecutive
+   degree-3 boundary vertices choose one anchored run of length ≥ 2m − 3, if there is one. A = number chosen.
+   Claim N + A ≥ d3. Key step (Lemma 6): suppose an interval x0 = u, …, x_D = v has no defect and no run of length
+   ≥ 2m − 3, except possibly at its very start. Then D ≤ 2m − 2, and S = {x0, x2, x4, …} has k = ⌊D/2⌋ + 1 ≤ m
+   vertices. S is independent: a chord would close a cycle violating Σ(4 − deg_H) ≥ 6 (step 3 applied to that
+   cycle). And |N(S)| ≤ 3k − 1, since the degrees sum to ≤ 4k − 1 or 4k − 2 and consecutive members share the
+   skipped vertex. This contradicts 0, unless the element right after v is a defect. Induction over the
+   d3 intervals (Lemma 7) charges every interval to a defect or a chosen run, so N + A ≥ d3.
+5. Then N + A ≥ d3 ≥ N + d6 + B + 6 by (*), so A ≥ B + 6 > B. Some chosen run of length ≥ 2m − 3 is not
+   concave: its total turn is < π/3. Orient it so that the anchor is on the left and take its first 2m − 3
+   vertices as p1..p_{2m−3}, with p0 = the anchor (degree 3). For m = 5: p0..p7.
+6. On this strip: q_i = the unique common neighbour of p_i, p_{i+1} (unique by Prop. 5). q_i has exactly two
+   further neighbours r_i, s_i (Lemma 8; the set {q_i, p_{i+2}, p_{i−1}, p_{i−3}, …} would otherwise have
+   ≤ 3k − 1 neighbours with k ≤ m). Lemma 10 / (3.6): at most one break.
+
+### A. Branching (`case_check.branch_tree`, `run_cases.py ... --branch 3`)
+- Split on a vertex v of an independent set S. nb(v) = sure + named + counted free slots, an upper bound on deg(v):
+  - (A) deg(v) ≤ nb(v) − 1: at least one counted free slot of v is empty, so |N(S)| ≤ UB(S) − 1. If S is then
+    deletable the branch closes. Otherwise the fact is kept as a degree cap (`Model.degcap`) and the branch is
+    propagated and split again. The cap also yields a contradiction if v later gets more sure neighbours.
+  - (B) deg(v) = nb(v): all counted free slots are filled.
+  The split is exhaustive. v is chosen with |named(v)| + free(v) = gapcap(v), so in (B) every angular gap is full.
+- **Positions in (B):** only exact gaps are positioned. Both bounding sure neighbours of the gap have unit
+  vectors in one class c, so the gap is exactly 60k° for every admissible turn vector, and its k − 1 further
+  neighbours, pairwise ≥ 60° apart, must lie at v + ω^{a1+j}E_c. That is one exact point per slot (exact class
+  arithmetic, no float). Slots in all other gaps stay free unknowns. This is stated in the code docstring.
+- Candidates: S with deletion value 14|S| − 5·UB > −5·(levels left), found by MaxSAT with a hard clause
+  "S contains an unused branchable vertex". Depth ≤ 3. At most 5 candidates per node, 150 propagations
+  per case, larger-set lever up to size 10. A node closes iff both children close.
+- First version (one-unit miss, A closes at once): no candidates at all in any case (see the correction above).
+- Final run, 10 parallel processes, 1 s to 1 h 50 min per case (`results/2b_branch_m5.jsonl`, pictures in
+  `results/2b_branch_m5_open.txt`, per-case logs in `results/2b_parts/`). **0 of 10 close.**
+
+  | case | root candidates (v: value) | deepest open path | stall at the deepest node |
+  | --- | --- | --- | --- |
+  | h2 zzpzzz | t3 −6, f2 −6, q6 −6, f3 −7, f4 −7 | t3:A → f2:A → f19:B (depth 3) | no forcible tight set |
+  | h2 pzpzzz | t3 −6, q6 −6, f1 −6, f2 −7, f3 −7 | t3:A → f1:A → f27:B (3) | no forcible tight set |
+  | h2 zzpzpz | t1 −7, f1 −8, q6 −10, q0 −12 | t1:A → f1:A (2) | no forcible tight set |
+  | h2 zzpzzp | f6 −6, f3 −6, f7 −7, f8 −7, f1 −8 | f6:A → f3:A → f32:B (3) | no forcible tight set |
+  | h2 pzpzpz | t1 −7, q6 −10 | q6:A → t1:A (2) | no forcible set at all |
+  | h2 pzpzzp | f4 −6, f2 −6, f7 −7, f6 −7, t1 −8 | f4:A → f2:A → f31:B (3) | no forcible tight set |
+  | h3 zzzpzz | f1 −6, f8 −6, f2 −6, f10 −6, f7 −7 | f8:A → f1:A → f35:B (3) | no forcible tight set |
+  | h3 pzzpzz | f12 −6, f7 −6, f1 −6, f8 −7, f10 −7 | f12:A → f7:A (2) | no forcible tight set |
+  | h3 zzzpzp | f1 −6, f9 −6, f8 −6, f7 −7, f10 −7 | f8:A → f1:A → f33:B (3) | no forcible tight set |
+  | h3 pzzpzp | f11 −6, f6 −6, f8 −7, f9 −7, f7 −7 | f11:A → f6:A (2) | no forcible tight set |
+
+  Typical pattern: two (A) caps close the corresponding S, but the (B) sibling at depth 2 or 3 positions a ring of
+  points and then stalls again with no tight set. The (B) side keeps growing the lattice patch without ever
+  creating a deletable or tight set. The deepest nodes report best deletion value −1, the value of {p0}
+  (not checked whether other sets also reach −1).
+
+Open questions:
+- Is the stall structural? The forced patches are pieces of a triangular lattice above the strip.
+  Inside a lattice the ratio |N(S)|/|S| of large independent sets tends to 2 < 14/5, so a large enough
+  patch is always deletable. The question is whether the forcing can ever reach such a patch, or whether there
+  is a locally consistent configuration (a penny packing around the strip in which every independent S near
+  the strip has 5|N(S)| > 14|S|) that defeats any argument confined to a neighbourhood of the strip.

@@ -1,0 +1,11 @@
+Open cases, by type, fewest positive turns first. Picture: all turns set to 0;
+digits = p_j, q = second layer, t = t_i, o = forced point, * = two points drawn
+at one lattice point.
+
+m5-h2-zzpzpz  (type h2, turns theta_1..: zzpzpz)
+  stall: no forcible tight set (best expansion value -1, best deletion value -1)
+  forcing steps: 1, vertices: 19, maybe-adjacent pairs: 0
+   . o t . t t . .
+    q q q q q q q
+   0 1 2 3 4 5 6 7
+
