@@ -117,7 +117,7 @@ Done:
 - `src/geom.py`: `Turns(states, cons)` maps the case's linear constraints (θ-coefficients ≥ rhs,
   e.g. (3.6)) to class variables; `bnb` prunes every box with no admissible point (greedy LP: max of
   a·x subject to the box, the other turns in [0,1] and Σ ≤ 1). The cached signature includes the
-  constraints. Pre-1c copy of geom.py kept in the session scratchpad only.
+  constraints. Pre-1c copy of geom.py was kept locally only (not in the repository).
 - `src/tangent.py` (sympy 1.14, mpmath 1.3; installed for this step): rigorous sign proof for
   tangent pairs. F(x) = |D|² − 1 is built exactly (Q(√3) coefficients, cos/sin of (π/3)·partial
   sums of the class turns), and F(0) = 0 is checked symbolically. Near the corner, N = [0, 1/16]^k:
@@ -743,13 +743,29 @@ Source: Swanepoel 2002, Section 3, which fixes "an integer m ≥ 5 … and let c
 
 ### 5. Recheck of the 10 forcing-closed cases
 Cases: nb zzzzzz, zzzzzp, pzzzzz, pzzzzp; h1 zpzzzz, zpzzzp, ppzzzz, ppzzzp; h3 zzzppz, pzzppz.
-**Not completed (time box).** Rerunning at 14/5 and at ρ = 2833/1000 (just below 17/6) with
-`src/recheck_ratio.py` produced no output within about 12 min. A restart at 82/29 also produced none within 7 min.
-Both were stopped. The cause was not diagnosed: possibly RC2 with large weights, or the general-10 lever. The 2a run
-of these cases at 14/5 is unchanged (closed).
+**Partly completed (time box).**
+- The run at ρ = 2833/1000 (just below 17/6) printed nothing within about 12 min. It was stopped; an orphaned
+  process was found and killed during release preparation.
+- The restart at 82/29 was stopped after 7 min. Its output had been held by a pipe buffer; it is in
+  `results/2g_recheck.log`.
+- **Result:** 7 of the 10 cases (nb zzzzzz, zzzzzp, pzzzzz, pzzzzp; h1 zpzzzz, zpzzzp, ppzzzz) close at both
+  14/5 and 82/29, with the same steps and sets. The other 3 (h1 ppzzzp; h3 zzzppz, pzzppz) were not reached.
 - **Monotonicity argument.** For larger ρ:
   - the non-deletability bound ⌊ρs⌋ + 1 is ≥ its 14/5 value for every s;
   - the expansion bounds (s ≤ 5) are unchanged.
   So every 14/5 forcing step either repeats or becomes an immediate deletion.
 - **Threshold to use:** 14/5, i.e. target 5/19. The measurement in 3(a) shows the intermediate route gains nothing,
   since every case still has r ≥ 17/6 in the forced configurations.
+
+## 2026-12-03: preparation for public release
+
+- `docs/SUMMARY.md` replaced by `docs/REPORT.md`, a self-contained write-up with credits, rigor status,
+  open questions and an AI-assistance statement.
+- Added `README.md`, `requirements.txt` and `LICENSE` (Apache-2.0).
+- **Privacy scan** of all files outside `.git`, for local paths, user names, e-mail addresses, tokens and
+  scratchpad references:
+  - Removed `results/2f_cap_{30.01,31,32,33,33.5}.log`. They held only Python tracebacks with an absolute
+    local path, from a failed run of `breakcap.py` that was not used for any result.
+  - Removed the empty files `results/2g_recheck_{2833_1000,82_29}.jsonl` from the aborted recheck.
+  - In this log, a scratchpad mention was made generic.
+- No file is larger than 10 MB. The largest directory is `cases/` (5.6 MB).
