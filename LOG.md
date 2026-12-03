@@ -110,3 +110,59 @@ Open questions:
   points be added safely.
 - Certificates are checked by the same code that found them; an independent checker
   (and exact, non-float separation for the pairs in each S) is still needed.
+
+## 2026-12-03: sub-step 1c (turn constraints and tangency in the oracle; the 6 open cases)
+
+Done:
+- `src/geom.py`: `Turns(states, cons)` maps the case's linear constraints (θ-coefficients ≥ rhs,
+  e.g. (3.6)) to class variables; `bnb` prunes every box with no admissible point (greedy LP: max of
+  a·x subject to the box, the other turns in [0,1] and Σ ≤ 1). The cached signature includes the
+  constraints. Pre-1c copy of geom.py kept in the session scratchpad only.
+- `src/tangent.py` (sympy 1.14, mpmath 1.3; installed for this step): rigorous sign proof for
+  tangent pairs. F(x) = |D|² − 1 is built exactly (Q(√3) coefficients, cos/sin of (π/3)·partial
+  sums of the class turns), and F(0) = 0 is checked symbolically. Near the corner, N = [0, 1/16]^k:
+  F = Σ x_j g_j with g_j(x) = ∫₀¹ ∂_jF(tx) dt, and g_j ≥ min_N ∂_jF > 0. Off N, interval bounds of F
+  cover the rest of [0,1]^k. Boxes are dropped only by an exact rational admissibility test. Intervals are
+  mpmath.iv (80 bits, outward rounding) over the sympy tree. Hooked into `classify` as
+  `geom.TANGENT` (flag `tangent`); verdicts and proofs are stored in the certificates.
+  Tests: hand example u − q8 = i√3 − ωE: F = √3 sin θ − 3 cos θ + 3 = 4√3 sin(θ/2) cos(θ/2 − π/3)
+  → sep; 1 + ω⁴E → overlap; a non-tangent pair → no answer; a 2-variable pair → sep.
+- `src/run_open.py`: reruns the six cases. Outputs: `results/1c_cons_only.jsonl`,
+  `results/1c_cons_only_rest.{jsonl,log}` (constraints only), `results/1c_forcing.{jsonl,log}` (both).
+
+Results:
+- (3.6) alone closes h3 zzzpzzzz: 7 forcing steps, |S| = 11, |N(S)| ≤ 31 (same size and bound as the paper's
+  Lemma 4.9). Constraints alone also close h2 zzpzzzzp, pzpzzzzp and h3 zzzpzzzp, by forcing
+  around the skipped tangent point.
+- Constraints + tangency (`results/1c_forcing.jsonl`):
+
+  | case | status | steps | deletion set | tangent pairs proved |
+  | --- | --- | --- | --- | --- |
+  | h2 zzpzzzzp | closed | 3 | {f4,f6,p0,p2,p5,p8,q3,q6,t4}, 6·25 ≤ 17·9 | slot at t6 vs q8 |
+  | h2 pzpzzzzp | closed | 3 | {f4,f6,p0,p3,p6,q1,q4,q7,t5}, 6·25 ≤ 17·9 | slot at t6 vs q8 |
+  | h3 zzzpzzzz | closed | 7 | 11 vertices, 6·31 ≤ 17·11 | none |
+  | h3 zzzpzzzp | closed | 6 | 10 vertices, 6·28 ≤ 17·10 | slot at t6 vs q8 |
+  | h3 pzzpzzzz | open | 11 | none | slot at t1 vs q0 |
+  | h3 pzzpzzzp | open | 11 | none | t1 vs q0, t6 vs q8 |
+
+  Every tangent pair has F = √3 sin(πx/3) − 3 cos(πx/3) + 3, gradient ≥ 1.81 on N, and F ≥ 0.1197 off N.
+  Numerics: the 4 new certificates' sets are pairwise ≥ 1.414 apart at 2000 random admissible turns.
+- Still open: h3 pzzpzzzz, pzzpzzzp. The one undecided pair is the slot b = p4 + (−1 + 2ω)E (t4's
+  direction π, the paper's b = r4) against the point s3 that forcing at t2 had placed earlier:
+  D = (1 − 2ω)(E₁ − E₂), so |D| = 2√3 sin(πθ₄/6). With (3.6) (θ₃ = θ₅ = 0 here) θ₄ ∈ [1/2, 1),
+  so |D| ∈ [0.897, √3): adjacent at one value of θ₄, separated above it, and below it the region is infeasible
+  (two vertices closer than 1). No oracle can decide it. The guard refuses b because it might coincide with s3.
+  Then a and b, and everything the paper forces from them, are missing.
+- The paper closes these cases with no reference to s3's position: Lemmas 4.3/4.4 force x, y, u, v;
+  Lemma 4.7: T = {p5,p8,q6,t4,y,u} is tight and forces a, b (at t4) and c, d (at y), with b = r4, u = s7;
+  Lemma 4.8 forces e, f, g at a; Lemma 4.9: S = {p0,p2,p6,p9,q3,q4,q7,t5,a,v,d}, 6·31 < 17·11.
+  It counts r3, s3 only as names (s3 ≠ r4 by the break), valid for all θ₁, θ₈. Our run instead
+  forced t1/t2's neighbourhood first, which positioned s3 and blocked b. The gap is in our guard
+  (too strict) and in the order of forcing, not in the mathematics.
+
+Open questions:
+- Verdicts in pruned boxes are still float branch-and-bound (margin 1e-9); only the tangent pairs are rigorous.
+- Sound relaxation of the guard: a point whose undecided partners are provably at distance
+  bounded away from 0 (|D|² ≥ 1/2 by interval bound) cannot coincide with them. It can be added
+  with those pairs treated as maybe-adjacent (conflict in S, not a sure neighbour), which the
+  counting already handles conservatively.

@@ -47,11 +47,12 @@ PM1 = "p-1"
 
 
 class Model:
-    def __init__(self, case, geometry):
+    def __init__(self, case, geometry, use_cons=True):
         self.case = case
         self.m = case["m"]
         self.geometry = geometry
-        self.T = Turns(["-"] + list(case["turns"]))
+        cons = [(k["coef"], k["rhs"]) for k in case["constraints"] if k["op"] == ">="] if use_cons else []
+        self.T = Turns(["-"] + list(case["turns"]), cons)
         self.pos = {n: {c: (r, s) for c, r, s in v} for n, v in case["vertices"].items()}
         self.original = set(self.pos)
         self.rel = {}
@@ -74,13 +75,17 @@ class Model:
         self.nforced = 0
         self.skipped = []
         self.skipkeys = set()
+        self.tangent_pairs = []
         self._dir = {}
 
     # ------------------------------------------------------------ relations
     def r(self, a, b):
         if (a, b) not in self.rel:
-            v, _ = classify(p_sub(self.pos[b], self.pos[a]), self.T)
+            D = p_sub(self.pos[b], self.pos[a])
+            v, flag = classify(D, self.T)
             self.rel[a, b] = self.rel[b, a] = v
+            if flag == "tangent":
+                self.tangent_pairs.append({"pair": [a, b], "verdict": v, "D": [[c, *z] for c, z in sorted(D.items())]})
         return self.rel[a, b]
 
     def direction(self, v, y):
@@ -253,12 +258,12 @@ class Model:
         A point with an undecided ('unk') relation to an existing point is not added: it might
         coincide with that point, which would make name identifications and degree counts unsafe.
         Leaving out a forced point only discards information, so this is always sound."""
-        verdict = {}
+        verdict, flags = {}, {}
         for y, Y in self.pos.items():
-            v, _ = classify(p_sub(X, Y), self.T)
+            v, fl = classify(p_sub(X, Y), self.T)
             if v == "same":
                 return None
-            verdict[y] = v
+            verdict[y], flags[y] = v, fl
         if "unk" in verdict.values():
             self.skipkeys.add(key(X))
             self.skipped.append({"at": at, "pos": [[c, *z] for c, z in sorted(X.items())],
@@ -269,6 +274,9 @@ class Model:
         self.pos[n] = X
         for y, v in verdict.items():
             self.rel[n, y] = self.rel[y, n] = v
+            if flags[y] == "tangent":
+                D = p_sub(self.pos[y], X)
+                self.tangent_pairs.append({"pair": [n, y], "verdict": v, "D": [[c, *z] for c, z in sorted(D.items())]})
         ident = []
         for y in list(self.pos):
             if y == n:
@@ -337,8 +345,8 @@ def check_case(case, limit_tight=20):
     return out
 
 
-def force_case(case, max_steps=20, ret_model=False):
-    M = Model(case, geometry=True)
+def force_case(case, max_steps=20, ret_model=False, use_cons=True):
+    M = Model(case, geometry=True, use_cons=use_cons)
     out = {"id": case["id"], "turns": case["turns"], "h": case["h"], "steps": []}
     for step in range(max_steps + 1):
         c = M.contradiction()
@@ -378,6 +386,8 @@ def force_case(case, max_steps=20, ret_model=False):
     # identification of forced points with unknown names assumes every relation is decided
     out["unk_relations"] = sum(v == "unk" for (a, b), v in M.rel.items() if a < b)
     out["skipped_forced_points"] = M.skipped
+    out["tangent_pairs"] = M.tangent_pairs
+    out["constraints_used"] = [list(c) for c in M.T.ccons]
     if ret_model:
         return out, M
     return out

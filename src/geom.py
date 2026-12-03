@@ -98,8 +98,9 @@ def key(P):
 class Turns:
     """Turn states of one case and the derived classes."""
 
-    def __init__(self, states):
+    def __init__(self, states, cons=()):
         # states[j] for j = 1..L-1 ('z', 'p', 'u'); states[0] unused
+        # cons: linear constraints sum_j coef[j-1] * theta_j >= rhs (theta in units of pi/3)
         self.states = states
         self.cls = [0]
         for j in range(1, len(states)):
@@ -110,6 +111,15 @@ class Turns:
         for j in range(1, len(states)):
             if states[j] != "z":
                 self.cstate[self.cls[j]] = states[j]
+        # the same constraints over the class variables (turn starting class c, c = 1..n-1)
+        cc = []
+        for coef, rhs in cons:
+            a = [0.0] * self.nclasses
+            for j in range(1, len(states)):
+                if states[j] != "z":
+                    a[self.cls[j]] += coef[j - 1]
+            cc.append((tuple(a[1:]), float(rhs)))
+        self.ccons = tuple(cc)
 
     def edge(self, j):
         """Class of edge e_j."""
@@ -151,12 +161,47 @@ def classify(D, T: Turns):
         if base == -120:
             return ("overlap", None) if strict else ("unk", None)
         return "overlap", None  # base == 180: angle in (120, 180]
-    return bnb(tuple(sorted(D.items())), T.signature())
+    Dk = tuple(sorted(D.items()))
+    res = bnb(Dk, T.signature(), T.ccons)
+    if res[0] == "unk" and TANGENT is not None:
+        t = TANGENT(Dk, T.signature(), T.ccons)
+        if t is not None:
+            return t[0], "tangent"
+    return res
+
+
+TANGENT = None  # optional rigorous prover for tangent pairs, see tangent.py
+
+
+def infeasible(box, ccons):
+    """Can no admissible turn vector (sum < 1, constraints ccons) have its class variables in box?
+
+    Variables outside box range over [0, 1]. For each constraint a.x >= rhs, the maximum of a.x
+    subject to the box and sum(x) <= 1 is attained greedily (fractional knapsack)."""
+    for a, rhs in ccons:
+        n = len(a)
+        lo = [box.get(c + 1, (0.0, 1.0))[0] for c in range(n)]
+        hi = [box.get(c + 1, (0.0, 1.0))[1] for c in range(n)]
+        budget = 1.0 - sum(lo)
+        if budget < 0:
+            return True
+        best = sum(a[c] * lo[c] for c in range(n))
+        for c in sorted(range(n), key=lambda c: -a[c]):
+            if a[c] <= 0 or budget <= 0:
+                break
+            t = min(hi[c] - lo[c], budget)
+            best += a[c] * t
+            budget -= t
+        if best < rhs - EPS:
+            return True
+    return False
 
 
 @lru_cache(maxsize=None)
-def bnb(D, sig, budget=4000):
-    """Interval branch-and-bound on |D|^2 over the turns between the classes of D."""
+def bnb(D, sig, ccons=(), budget=4000):
+    """Interval branch-and-bound on |D|^2 over the turns between the classes of D.
+
+    Boxes in which no admissible turn vector satisfies the case's constraints ccons are pruned."""
     D = dict(D)
     cmin, cmax = min(D), max(D)
     var = list(range(cmin + 1, cmax + 1))  # turn variables, in units of pi/3
@@ -196,6 +241,8 @@ def bnb(D, sig, budget=4000):
         box = stack.pop()
         if sum(b[0] for b in box.values()) >= 1:
             continue  # total turn >= pi/3: outside the domain
+        if ccons and infeasible(box, ccons):
+            continue  # violates a linear constraint of the case, e.g. (3.6)
         lo2, hi2 = bounds(box)
         if lo2 > 1 + EPS:
             all_overlap = False

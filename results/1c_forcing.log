@@ -1,0 +1,6 @@
+m6-h2-zzpzzzzp closed steps 3 S 9 ub 25 None tangent [(['f4', 'q8'], 'sep')] skipped [] 7s
+m6-h2-pzpzzzzp closed steps 3 S 9 ub 25 None tangent [(['f1', 'q8'], 'sep')] skipped [] 7s
+m6-h3-zzzpzzzz closed steps 7 S 11 ub 31 None tangent [] skipped [] 148s
+m6-h3-pzzpzzzz open steps 11 S None ub None no forcible tight set (best value -1) tangent [(['f6', 'q0'], 'sep')] skipped [('t4', [[0, 1, 0], [1, 3, 0], [2, -1, 2]], ['f7'])] 106s
+m6-h3-zzzpzzzp closed steps 6 S 10 ub 28 None tangent [(['f6', 'q8'], 'sep')] skipped [] 12s
+m6-h3-pzzpzzzp open steps 11 S None ub None no forcible tight set (best value -1) tangent [(['f5', 'q0'], 'sep'), (['f16', 'q8'], 'sep')] skipped [('t4', [[0, 1, 0], [1, 3, 0], [2, -1, 2]], ['f6'])] 265s

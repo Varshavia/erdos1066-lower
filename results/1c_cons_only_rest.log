@@ -1,0 +1,5 @@
+m6-h2-zzpzzzzp closed steps 5 S 9 ub 25 None skipped [('t6', [[0, 3, 0], [1, 4, 2]], ['q8'])] 13s
+m6-h2-pzpzzzzp closed steps 3 S 9 ub 25 None skipped [('t6', [[0, 1, 0], [1, 2, 0], [2, 4, 2]], ['q8'])] 4s
+m6-h3-pzzpzzzz open steps 8 S None ub None no forcible tight set (best value -1) skipped [('t1', [[0, 1, 0], [1, -1, 2]], ['q0']), ('t4', [[0, 1, 0], [1, 3, 0], [2, -1, 2]], ['f7'])] 79s
+m6-h3-zzzpzzzp closed steps 9 S 10 ub 28 None skipped [('t6', [[0, 4, 0], [1, 3, 2]], ['q8'])] 724s
+m6-h3-pzzpzzzp open steps 5 S None ub None no forcible tight set (best value -1) skipped [('t1', [[0, 1, 0], [1, -1, 2]], ['q0']), ('t6', [[0, 1, 0], [1, 3, 0], [2, 3, 2]], ['q8'])] 11s
